@@ -54,7 +54,7 @@
 
   --text: #0d1526;
   --text-muted: #4b5b73;
-  --text-subtle: #66758c;
+  --text-subtle: #5f6d84;
   --text-inverse: #f7f9ff;
 
   --border: #dbe2ee;
@@ -669,6 +669,10 @@ address {
 
 /* ---------- Utilities ---------- */
 
+#main:focus {
+  outline: none;
+}
+
 .visually-hidden {
   position: absolute !important;
   width: 1px !important;
@@ -970,6 +974,9 @@ address {
 }
 
 .mobile-menu {
+  max-height: calc(100dvh - 4.15rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
   border-top: 1px solid var(--border);
   background: var(--surface);
   box-shadow: var(--shadow-md);
@@ -1339,7 +1346,11 @@ address {
 }
 
 .mini-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2rem;
   margin-left: auto;
+  padding-block: 0.2rem;
   color: var(--accent-text);
   font-size: 0.66rem;
   font-weight: 600;
@@ -1376,6 +1387,10 @@ address {
 }
 
 .preview-note__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2rem;
+  padding-block: 0.15rem;
   color: var(--text);
   font-size: 0.68rem;
   font-weight: 600;
@@ -2794,7 +2809,7 @@ address {
   --mock-panel: #162037;
   --mock-line: #27324b;
   --mock-text: #c7d2e6;
-  --mock-dim: #7887a3;
+  --mock-dim: #8493ae;
   --mock-accent: #818cf8;
   display: grid;
   gap: 0.55rem;
@@ -2813,7 +2828,7 @@ address {
   --mock-panel: #0b2831;
   --mock-line: #16414b;
   --mock-text: #c3e7ee;
-  --mock-dim: #74a3ad;
+  --mock-dim: #88b5bf;
   --mock-accent: #22d3ee;
 }
 
@@ -2944,8 +2959,8 @@ address {
 .mock-pill {
   padding: 0.1rem 0.3rem;
   border-radius: 4px;
-  background: color-mix(in srgb, var(--mock-dim) 18%, transparent);
-  color: var(--mock-dim);
+  background: color-mix(in srgb, var(--mock-dim) 22%, transparent);
+  color: var(--mock-text);
   font-size: 0.47rem;
   line-height: 1.4;
   white-space: nowrap;
@@ -3313,13 +3328,22 @@ address {
 
 .contact-method__copy a,
 .contact-method__copy p {
-  display: block;
   margin-top: 0.08rem;
   overflow-wrap: anywhere;
   color: var(--text);
   font-size: 0.86rem;
   font-weight: 600;
   line-height: 1.45;
+}
+
+.contact-method__copy a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.5rem;
+}
+
+.contact-method__copy p {
+  display: block;
 }
 
 .contact-method__copy a:hover {

@@ -11,8 +11,13 @@
   <meta property="og:title" content="TekNix InfoSys Ltd. — SaaS Products &amp; Custom Software">
   <meta property="og:description" content="SaaS products and custom software built around your operations. Meet TexRP, RenTEX, and StoreConnect, or scope a custom build with TekNix InfoSys Ltd.">
   <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="TekNix InfoSys Ltd. — SaaS Products &amp; Custom Software">
+  <meta name="twitter:description" content="SaaS products and custom software built around your operations. Meet TexRP, RenTEX, and StoreConnect, or scope a custom build with TekNix InfoSys Ltd.">
   <link rel="icon" type="image/svg+xml" href="assets/brand/favicon.svg">
   <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+  <link rel="manifest" href="assets/brand/site.webmanifest">
+  <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/styles.css">
   <script>
     (function () {
@@ -28,6 +33,15 @@
     })();
   </script>
   <script src="assets/js/main.js" defer></script>
+  <noscript>
+    <style>
+      @media (max-width: 919px) {
+        .menu-toggle { display: none !important; }
+        .mobile-menu { display: block !important; max-height: none; }
+      }
+      .theme-toggle { display: none !important; }
+    </style>
+  </noscript>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -35,7 +49,7 @@
   <div id="page">
     <header class="site-header" id="top">
       <div class="container header__inner">
-        <a class="brand" href="#top" aria-label="TekNix InfoSys Ltd. — back to top">
+        <a class="brand" href="#top" aria-label="TekNix InfoSys Ltd. · SaaS &amp; engineering — back to top">
           <span class="brand__mark" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
               <path d="M4 6h16"/>
@@ -69,12 +83,12 @@
             </svg>
           </button>
 
-          <button class="btn btn--primary btn--sm header__cta" type="button" data-topic="Custom software project">
+          <a href="#contact" class="btn btn--primary btn--sm header__cta" data-topic="Custom software project">
             Start a project
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M5 12h14M13 6l6 6-6 6"/>
             </svg>
-          </button>
+          </a>
 
           <button class="icon-btn menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open navigation menu">
             <svg class="menu-icon menu-icon--open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
@@ -94,17 +108,17 @@
           <a class="mobile-nav__link" href="#automation">Automation <span>APIs &amp; workflows</span></a>
           <a class="mobile-nav__link" href="#work">Work <span>Products &amp; patterns</span></a>
           <a class="mobile-nav__link" href="#contact">Contact <span>Start a conversation</span></a>
-          <button class="btn btn--primary btn--block mobile-nav__cta" type="button" data-topic="Custom software project">
+          <a href="#contact" class="btn btn--primary btn--block mobile-nav__cta" data-topic="Custom software project">
             Start a project
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M5 12h14M13 6l6 6-6 6"/>
             </svg>
-          </button>
+          </a>
         </nav>
       </div>
     </header>
 
-    <main id="main">
+    <main id="main" tabindex="-1">
       <section class="hero" aria-labelledby="hero-title">
         <div class="hero__ambient" aria-hidden="true"></div>
         <div class="container hero__inner">
@@ -116,12 +130,12 @@
               engineering partner for web applications, storefronts, internal systems, and workflow automation.
             </p>
             <div class="hero__actions">
-              <button class="btn btn--primary btn--lg" type="button" data-topic="Custom software project">
+              <a href="#contact" class="btn btn--primary btn--lg" data-topic="Custom software project">
                 Start a project
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M5 12h14M13 6l6 6-6 6"/>
                 </svg>
-              </button>
+              </a>
               <a class="btn btn--secondary btn--lg" href="#products">
                 Explore products
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -147,7 +161,7 @@
           </div>
 
           <div class="hero__preview">
-            <div class="preview-card" aria-labelledby="preview-title">
+            <div class="preview-card" role="group" aria-labelledby="preview-title">
               <div class="preview-card__bar">
                 <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
                 <span class="preview-card__path mono">teknix.ecosystem</span>
@@ -216,7 +230,7 @@
 
                 <div class="preview-note">
                   <span>Not sure which product fits?</span>
-                  <button class="preview-note__link" type="button" data-topic="Product fit discussion">Talk it through <span aria-hidden="true">→</span></button>
+                  <a href="#contact" class="preview-note__link" data-topic="Product fit discussion">Talk it through <span aria-hidden="true">→</span></a>
                 </div>
               </div>
 
@@ -277,7 +291,7 @@
 
                 <div class="preview-note">
                   <span>Have a system in mind?</span>
-                  <button class="preview-note__link" type="button" data-topic="Custom software project">Start with a brief <span aria-hidden="true">→</span></button>
+                  <a href="#contact" class="preview-note__link" data-topic="Custom software project">Start with a brief <span aria-hidden="true">→</span></a>
                 </div>
               </div>
             </div>
@@ -325,8 +339,8 @@
               <p>Both paths begin with the same discovery and scope discipline. You get a clear next step, not a generic pitch.</p>
             </div>
             <div class="btn-row track-band__actions">
-              <button class="btn btn--primary" type="button" data-topic="Product fit discussion">Discuss product fit</button>
-              <button class="btn btn--secondary" type="button" data-topic="Custom software project">Scope a custom build</button>
+              <a href="#contact" class="btn btn--primary" data-topic="Product fit discussion">Discuss product fit</a>
+              <a href="#contact" class="btn btn--secondary" data-topic="Custom software project">Scope a custom build</a>
             </div>
           </div>
         </div>
@@ -392,7 +406,7 @@
                   View TexRP details
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
                 </button>
-                <button class="btn btn--secondary btn--block" type="button" data-topic="TexRP demo">Request a demo</button>
+                <a href="#contact" class="btn btn--secondary btn--block" data-topic="TexRP demo">Request a demo</a>
               </div>
             </article>
 
@@ -436,7 +450,7 @@
                   View RenTEX details
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
                 </button>
-                <button class="btn btn--secondary btn--block" type="button" data-topic="RenTEX demo">Request a demo</button>
+                <a href="#contact" class="btn btn--secondary btn--block" data-topic="RenTEX demo">Request a demo</a>
               </div>
             </article>
 
@@ -480,14 +494,14 @@
                   View StoreConnect details
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
                 </button>
-                <button class="btn btn--secondary btn--block" type="button" data-topic="StoreConnect demo">Request a setup call</button>
+                <a href="#contact" class="btn btn--secondary btn--block" data-topic="StoreConnect demo">Request a setup call</a>
               </div>
             </article>
           </div>
 
           <p class="visually-hidden" id="product-filter-status" role="status" aria-live="polite"></p>
 
-          <div class="engagement" aria-labelledby="engagement-title">
+          <div class="engagement" role="group" aria-labelledby="engagement-title">
             <div class="engagement__head">
               <div>
                 <p class="eyebrow eyebrow--plain">Engagement options</p>
@@ -509,7 +523,7 @@
                   <li>Guided onboarding &amp; setup</li>
                   <li>Standard support channel</li>
                 </ul>
-                <button class="btn btn--secondary btn--block" type="button" data-topic="SaaS Starter plan">Discuss Starter</button>
+                <a href="#contact" class="btn btn--secondary btn--block" data-topic="SaaS Starter plan">Discuss Starter</a>
               </article>
 
               <article class="tier tier--featured">
@@ -523,7 +537,7 @@
                   <li>Integration &amp; catalog support</li>
                   <li>Priority technical support</li>
                 </ul>
-                <button class="btn btn--primary btn--block" type="button" data-topic="SaaS Business plan">Discuss Business</button>
+                <a href="#contact" class="btn btn--primary btn--block" data-topic="SaaS Business plan">Discuss Business</a>
               </article>
 
               <article class="tier">
@@ -537,7 +551,7 @@
                   <li>Deployment options</li>
                   <li>Migration &amp; team training</li>
                 </ul>
-                <button class="btn btn--secondary btn--block" type="button" data-topic="SaaS Enterprise plan">Discuss Enterprise</button>
+                <a href="#contact" class="btn btn--secondary btn--block" data-topic="SaaS Enterprise plan">Discuss Enterprise</a>
               </article>
             </div>
           </div>
@@ -579,9 +593,9 @@
                 <span class="tag">Catalog sync</span>
               </div>
               <div class="service-card__cta">
-                <button class="text-link" type="button" data-topic="Website or storefront">
+                <a href="#contact" class="text-link" data-topic="Website or storefront">
                   Scope a website <span aria-hidden="true">→</span>
-                </button>
+                </a>
               </div>
             </article>
 
@@ -606,9 +620,9 @@
                 <span class="tag">Role-based access</span>
               </div>
               <div class="service-card__cta">
-                <button class="text-link" type="button" data-topic="Web application or portal">
+                <a href="#contact" class="text-link" data-topic="Web application or portal">
                   Scope a web app <span aria-hidden="true">→</span>
-                </button>
+                </a>
               </div>
             </article>
 
@@ -633,9 +647,9 @@
                 <span class="tag">Subscription billing</span>
               </div>
               <div class="service-card__cta">
-                <button class="text-link" type="button" data-topic="Custom SaaS product">
+                <a href="#contact" class="text-link" data-topic="Custom SaaS product">
                   Discuss product engineering <span aria-hidden="true">→</span>
-                </button>
+                </a>
               </div>
             </article>
 
@@ -660,18 +674,18 @@
                 <span class="tag">Reporting</span>
               </div>
               <div class="service-card__cta">
-                <button class="text-link" type="button" data-topic="Internal business system">
+                <a href="#contact" class="text-link" data-topic="Internal business system">
                   Discuss an internal system <span aria-hidden="true">→</span>
-                </button>
+                </a>
               </div>
             </article>
           </div>
 
           <div class="service-foot">
             <p>Already know the workflow but not the shape of the system? That is a normal place to start.</p>
-            <button class="text-link" type="button" data-topic="Custom software project">
+            <a href="#contact" class="text-link" data-topic="Custom software project">
               Describe the problem <span aria-hidden="true">→</span>
-            </button>
+            </a>
           </div>
         </div>
       </section>
@@ -712,15 +726,15 @@
             </div>
 
             <div class="automation__actions">
-              <button class="btn btn--primary" type="button" data-topic="Workflow automation">
+              <a href="#contact" class="btn btn--primary" data-topic="Workflow automation">
                 Map an automation
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-              </button>
+              </a>
               <p class="automation__note">Designed for the unhappy path too: retries, alerts, and a manual override when needed.</p>
             </div>
           </div>
 
-          <div class="simulator" aria-labelledby="simulator-title">
+          <div class="simulator" role="group" aria-labelledby="simulator-title">
             <div class="simulator__head">
               <div>
                 <p class="simulator__kicker mono">Interactive workflow preview</p>
@@ -763,7 +777,7 @@
               <p id="automation-summary" role="status" aria-live="polite">
                 A web or social order becomes a reserved stock item, an invoice, and a courier handoff.
               </p>
-              <button class="text-link" type="button" data-topic="Workflow automation">Build this <span aria-hidden="true">→</span></button>
+              <a href="#contact" class="text-link" data-topic="Workflow automation">Build this <span aria-hidden="true">→</span></a>
             </div>
             <p class="simulator__disclaimer">Illustrative workflow. Final triggers, systems, and fallbacks are configured per project.</p>
           </div>
@@ -815,7 +829,7 @@
               </div>
               <div class="work-card__foot">
                 <button class="text-link" type="button" data-product-open="texrp">View product details <span aria-hidden="true">→</span></button>
-                <button class="work-card__secondary" type="button" data-topic="TexRP demo">Request demo</button>
+                <a href="#contact" class="work-card__secondary" data-topic="TexRP demo">Request demo</a>
               </div>
             </article>
 
@@ -842,7 +856,7 @@
               </div>
               <div class="work-card__foot">
                 <button class="text-link" type="button" data-product-open="rentex">View product details <span aria-hidden="true">→</span></button>
-                <button class="work-card__secondary" type="button" data-topic="RenTEX demo">Request demo</button>
+                <a href="#contact" class="work-card__secondary" data-topic="RenTEX demo">Request demo</a>
               </div>
             </article>
 
@@ -866,7 +880,7 @@
               </div>
               <div class="work-card__foot">
                 <button class="text-link" type="button" data-product-open="storeconnect">View product details <span aria-hidden="true">→</span></button>
-                <button class="work-card__secondary" type="button" data-topic="StoreConnect demo">Discuss setup</button>
+                <a href="#contact" class="work-card__secondary" data-topic="StoreConnect demo">Discuss setup</a>
               </div>
             </article>
 
@@ -895,7 +909,7 @@
                 <p>An event-driven pattern connecting orders, stock deduction, invoice creation, and courier handoff.</p>
               </div>
               <div class="work-card__foot">
-                <button class="text-link" type="button" data-topic="Workflow automation">Discuss this pattern <span aria-hidden="true">→</span></button>
+                <a href="#contact" class="text-link" data-topic="Workflow automation">Discuss this pattern <span aria-hidden="true">→</span></a>
                 <a class="work-card__secondary" href="#automation">Open simulator</a>
               </div>
             </article>
@@ -922,7 +936,7 @@
                 <p>A focused customer workspace for submissions, approvals, documents, and status visibility.</p>
               </div>
               <div class="work-card__foot">
-                <button class="text-link" type="button" data-topic="Web application or portal">Start a portal build <span aria-hidden="true">→</span></button>
+                <a href="#contact" class="text-link" data-topic="Web application or portal">Start a portal build <span aria-hidden="true">→</span></a>
                 <span class="work-card__mono">Responsive UI</span>
               </div>
             </article>
@@ -946,7 +960,7 @@
                 <p>A scheduled summary that pulls the exceptions and decisions your team needs into one message.</p>
               </div>
               <div class="work-card__foot">
-                <button class="text-link" type="button" data-topic="Workflow automation">Discuss an automation <span aria-hidden="true">→</span></button>
+                <a href="#contact" class="text-link" data-topic="Workflow automation">Discuss an automation <span aria-hidden="true">→</span></a>
                 <span class="work-card__mono">Scheduled reporting</span>
               </div>
             </article>
@@ -1025,7 +1039,7 @@
               <span class="badge badge--accent" id="form-selected-badge" aria-live="polite" hidden></span>
             </div>
 
-            <form class="inquiry-form" id="inquiry-form" novalidate>
+            <form class="inquiry-form" id="inquiry-form" action="mailto:hello@teknixinfosys.com" method="post" enctype="text/plain">
               <div class="form-grid">
                 <div class="field">
                   <label for="inq-name">Name <span class="form-required" aria-hidden="true">*</span></label>
@@ -1103,7 +1117,7 @@
                     <p class="draft__kicker mono">Draft ready</p>
                     <h4>Nothing has been sent.</h4>
                   </div>
-                  <span class="badge badge--emerald">Not sent</span>
+                  <span class="badge">Not sent</span>
                 </div>
                 <p class="draft__copy">
                   Open the draft in your email app and press Send there when you are ready, or copy the text into any email you prefer.
@@ -1126,7 +1140,7 @@
     <footer class="site-footer">
       <div class="container footer__top">
         <div class="footer__brand">
-          <a class="brand" href="#top" aria-label="TekNix InfoSys Ltd. — back to top">
+          <a class="brand" href="#top" aria-label="TekNix InfoSys Ltd. · SaaS &amp; engineering — back to top">
             <span class="brand__mark" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M4 6h16"/>
@@ -1167,7 +1181,7 @@
             <h2 class="footer__heading">Contact</h2>
             <a class="footer__link" href="mailto:hello@teknixinfosys.com">hello@teknixinfosys.com</a>
             <p class="footer__location">Dhaka, Bangladesh</p>
-            <button class="footer__link" type="button" data-topic="Custom software project">Start a project</button>
+            <a href="#contact" class="footer__link" data-topic="Custom software project">Start a project</a>
           </div>
         </nav>
       </div>

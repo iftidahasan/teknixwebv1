@@ -85,9 +85,22 @@
     });
 
     mobileMenu.addEventListener("click", function (event) {
-      if (event.target.closest("a, button")) {
-        closeMenu(false);
-      }
+      var link = event.target.closest('a[href^="#"]');
+      var action = event.target.closest("a, button");
+      if (!action) return;
+
+      closeMenu(false);
+      if (!link) return;
+
+      var target = document.querySelector(link.getAttribute("href"));
+      if (!target) return;
+
+      window.setTimeout(function () {
+        var heading = target.matches("h1, h2, h3, h4") ? target : target.querySelector("h1, h2, h3, h4");
+        var focusTarget = heading || target;
+        if (!focusTarget.hasAttribute("tabindex")) focusTarget.setAttribute("tabindex", "-1");
+        focusTarget.focus({ preventScroll: true });
+      }, 0);
     });
 
     document.addEventListener("keydown", function (event) {
@@ -417,7 +430,7 @@
     ops: {
       summary: "An inbound brief is captured, classified, and routed to the right owner with the next action already attached.",
       nodes: [
-        { step: "01 · Intake", title: "Brief captured", meta: "Form or WhatsApp", tone: "brand" },
+        { step: "01 · Intake", title: "Brief captured", meta: "Form or email", tone: "brand" },
         { step: "02 · Triage", title: "Request classified & summarised", meta: "Assisted", tone: "cyan" },
         { step: "03 · Route", title: "Owner notified, next step created", meta: "CRM / task", tone: "emerald" }
       ]
@@ -619,6 +632,9 @@
   document.addEventListener("click", function (event) {
     var trigger = event.target.closest("[data-topic]");
     if (!trigger) return;
+
+    // Keep modified clicks native so the contact anchor can still open in a new tab.
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
 
     if (selectInquiryTopic(trigger.getAttribute("data-topic") || "Custom software project")) {
       event.preventDefault();
@@ -834,6 +850,8 @@
   }
 
   if (inquiryForm) {
+    inquiryForm.noValidate = true;
+
     inquiryForm.addEventListener("submit", function (event) {
       event.preventDefault();
 
