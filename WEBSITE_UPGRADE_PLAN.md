@@ -228,12 +228,18 @@ Each wave is implemented, verified, and committed separately. No blind full rewr
   - Previews use the `Illustrative` label; the policy line states client work is shared privately.
 
 ### Wave 7 — Contact, form, footer
-- [ ] Honest email-draft form; no fake success/reference ID
-- [ ] Validation, inline errors, focus management, XSS-safe output
-- [ ] Topic pre-selection from every CTA
-- [ ] Copy email, copy inquiry fallback, direct email
-- [ ] Footer, copyright, no unverified legal details
-- [ ] Verify form states and mailto composition
+- [x] Honest email-draft form; no fake success/reference ID
+- [x] Validation, inline errors, focus management, XSS-safe output
+- [x] Topic pre-selection from every CTA
+- [x] Copy email, copy inquiry fallback, direct email
+- [x] Footer, copyright, no unverified legal details
+- [x] Verify form states and mailto composition
+  - Playwright: empty submit flagged name/email/topic/message and focused the first invalid field;
+    partial submit kept errors in sync; valid submit produced a `mailto:` draft with the correct
+    recipient, subject, and encoded body while explicitly stating nothing was sent.
+  - Clipboard: draft text and email address copy successfully; editing after draft invalidates it.
+  - 14 CTA topics all map to real `<option>` values; modal CTA and hero CTA preselect and focus the name field.
+  - No console errors; no horizontal overflow at 320–1440.
 
 ### Wave 8 — Responsive + accessibility pass
 - [ ] Test all eight required widths

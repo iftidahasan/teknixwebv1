@@ -955,7 +955,228 @@
           <p class="visually-hidden" id="work-filter-status" role="status" aria-live="polite"></p>
         </div>
       </section>
+
+      <section class="section contact" id="contact" aria-labelledby="contact-title">
+        <div class="container contact__grid">
+          <div class="contact__copy">
+            <div class="section-head">
+              <p class="eyebrow">Start a conversation</p>
+              <h2 class="section-title" id="contact-title">Tell us what needs to work better.</h2>
+              <p class="section-lead">
+                Whether you are evaluating a TekNix product or starting a custom build, share the workflow and the constraints. We will reply with a focused next step.
+              </p>
+            </div>
+
+            <div class="contact-methods">
+              <div class="contact-method">
+                <span class="contact-method__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+                </span>
+                <div class="contact-method__copy">
+                  <span class="contact-method__label">Email</span>
+                  <a href="mailto:hello@teknixinfosys.com">hello@teknixinfosys.com</a>
+                </div>
+                <button class="icon-btn contact-method__copy" type="button" data-copy-email aria-label="Copy email address">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>
+                </button>
+              </div>
+
+              <div class="contact-method">
+                <span class="contact-method__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/></svg>
+                </span>
+                <div class="contact-method__copy">
+                  <span class="contact-method__label">Based in</span>
+                  <p>Dhaka, Bangladesh</p>
+                </div>
+              </div>
+            </div>
+
+            <ul class="contact-points">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 7"/></svg>
+                Product walkthroughs for TexRP, RenTEX, and StoreConnect
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 7"/></svg>
+                Custom websites, portals, internal systems, and integrations
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 7"/></svg>
+                A migration, extension, or replacement of an existing system
+              </li>
+            </ul>
+
+            <p class="contact-direct">
+              Prefer to write directly? Use
+              <a href="mailto:hello@teknixinfosys.com">hello@teknixinfosys.com</a>.
+            </p>
+          </div>
+
+          <div class="inquiry-card">
+            <div class="inquiry-card__head">
+              <div>
+                <p class="eyebrow eyebrow--plain">Project inquiry</p>
+                <h3 class="inquiry-card__title">Prepare an email draft</h3>
+                <p class="inquiry-card__intro">
+                  Share enough context to make the first reply useful. This form creates a draft in your own email app.
+                </p>
+              </div>
+              <span class="badge badge--accent" id="form-selected-badge" aria-live="polite" hidden></span>
+            </div>
+
+            <form class="inquiry-form" id="inquiry-form" novalidate>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="inq-name">Name <span class="form-required" aria-hidden="true">*</span></label>
+                  <input class="input" id="inq-name" name="name" type="text" autocomplete="name" maxlength="120" required aria-describedby="inq-name-error">
+                  <p class="field-error" id="inq-name-error" hidden></p>
+                </div>
+
+                <div class="field">
+                  <label for="inq-email">Work email <span class="form-required" aria-hidden="true">*</span></label>
+                  <input class="input" id="inq-email" name="email" type="email" autocomplete="email" maxlength="254" inputmode="email" required aria-describedby="inq-email-error">
+                  <p class="field-error" id="inq-email-error" hidden></p>
+                </div>
+
+                <div class="field">
+                  <label for="inq-company">Company <span class="field-optional">(optional)</span></label>
+                  <input class="input" id="inq-company" name="company" type="text" autocomplete="organization" maxlength="120" aria-describedby="inq-company-error">
+                  <p class="field-error" id="inq-company-error" hidden></p>
+                </div>
+
+                <div class="field">
+                  <label for="inq-topic">Topic <span class="form-required" aria-hidden="true">*</span></label>
+                  <select class="select" id="inq-topic" name="topic" required aria-describedby="inq-topic-error">
+                    <option value="" selected disabled>Select a topic</option>
+                    <optgroup label="TekNix products">
+                      <option value="TexRP demo">TexRP demo</option>
+                      <option value="RenTEX demo">RenTEX demo</option>
+                      <option value="StoreConnect demo">StoreConnect demo</option>
+                    </optgroup>
+                    <optgroup label="Custom engineering">
+                      <option value="Website or storefront">Website or storefront</option>
+                      <option value="Web application or portal">Web application or portal</option>
+                      <option value="Custom SaaS product">Custom SaaS product</option>
+                      <option value="Internal business system">Internal business system</option>
+                      <option value="Workflow automation">Workflow automation</option>
+                      <option value="Custom software project">Custom software project</option>
+                    </optgroup>
+                    <optgroup label="Engagement">
+                      <option value="Product fit discussion">Product fit discussion</option>
+                      <option value="SaaS Starter plan">SaaS Starter plan</option>
+                      <option value="SaaS Business plan">SaaS Business plan</option>
+                      <option value="SaaS Enterprise plan">SaaS Enterprise plan</option>
+                      <option value="Something else">Something else</option>
+                    </optgroup>
+                  </select>
+                  <p class="field-error" id="inq-topic-error" hidden></p>
+                </div>
+
+                <div class="field field--full">
+                  <label for="inq-message">What are you trying to improve? <span class="form-required" aria-hidden="true">*</span></label>
+                  <textarea class="textarea" id="inq-message" name="message" rows="5" maxlength="2000" required aria-describedby="inq-message-hint inq-message-error"></textarea>
+                  <p class="field-hint" id="inq-message-hint">Current workflow, the bottleneck, timeline, or systems involved — a few sentences is enough.</p>
+                  <p class="field-error" id="inq-message-error" hidden></p>
+                </div>
+              </div>
+
+              <div class="inquiry-form__note">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
+                <p>This page does not send or store your message. It prepares a draft in your email app; nothing goes to TekNix until you press Send there.</p>
+              </div>
+
+              <p class="form-status" id="form-status" role="status" aria-live="polite" tabindex="-1" hidden></p>
+
+              <div class="inquiry-form__actions">
+                <button class="btn btn--primary" type="submit" id="inq-submit">
+                  Prepare email draft
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </button>
+                <button class="btn btn--secondary" type="button" data-copy-email>Copy email address</button>
+                <p class="form-required-note"><span aria-hidden="true">*</span> Required fields</p>
+              </div>
+
+              <div class="draft" id="draft-panel" hidden>
+                <div class="draft__head">
+                  <div>
+                    <p class="draft__kicker mono">Draft ready</p>
+                    <h4>Nothing has been sent.</h4>
+                  </div>
+                  <span class="badge badge--emerald">Not sent</span>
+                </div>
+                <p class="draft__copy">
+                  Open the draft in your email app and press Send there when you are ready, or copy the text into any email you prefer.
+                </p>
+                <div class="draft__actions">
+                  <a class="btn btn--primary" id="draft-open" href="mailto:hello@teknixinfosys.com">Open email draft</a>
+                  <button class="btn btn--secondary" id="draft-copy" type="button">Copy email text</button>
+                </div>
+                <details class="draft__details">
+                  <summary>Preview draft</summary>
+                  <pre class="draft__preview" id="draft-preview"></pre>
+                </details>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
     </main>
+
+    <footer class="site-footer">
+      <div class="container footer__top">
+        <div class="footer__brand">
+          <a class="brand" href="#top" aria-label="TekNix InfoSys Ltd. — back to top">
+            <span class="brand__mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 6h16"/>
+                <path d="M12 6v13"/>
+                <path d="M7 11l5 5 5-5" opacity=".72"/>
+                <circle cx="12" cy="19" r="1.35" fill="currentColor" stroke="none"/>
+              </svg>
+            </span>
+            <span class="brand__copy">
+              <span class="brand__name">TekNix <span>InfoSys</span></span>
+              <span class="brand__tagline">Ltd. · SaaS &amp; engineering</span>
+            </span>
+          </a>
+          <p class="footer__statement">
+            SaaS products and custom software for operations that have outgrown disconnected tools.
+          </p>
+          <a class="footer__back" href="#top">Back to top <span aria-hidden="true">↑</span></a>
+        </div>
+
+        <nav class="footer__nav" aria-label="Footer">
+          <div class="footer__col">
+            <h2 class="footer__heading">Products</h2>
+            <button class="footer__link" type="button" data-product-open="texrp">TexRP</button>
+            <button class="footer__link" type="button" data-product-open="rentex">RenTEX</button>
+            <button class="footer__link" type="button" data-product-open="storeconnect">StoreConnect</button>
+            <a class="footer__link" href="#products">Product overview</a>
+          </div>
+
+          <div class="footer__col">
+            <h2 class="footer__heading">Company</h2>
+            <a class="footer__link" href="#approach">How we build</a>
+            <a class="footer__link" href="#services">Custom development</a>
+            <a class="footer__link" href="#automation">Automation</a>
+            <a class="footer__link" href="#work">Work</a>
+          </div>
+
+          <div class="footer__col">
+            <h2 class="footer__heading">Contact</h2>
+            <a class="footer__link" href="mailto:hello@teknixinfosys.com">hello@teknixinfosys.com</a>
+            <p class="footer__location">Dhaka, Bangladesh</p>
+            <button class="footer__link" type="button" data-topic="Custom software project">Start a project</button>
+          </div>
+        </nav>
+      </div>
+
+      <div class="container footer__bottom">
+        <p>© 2026 TekNix InfoSys Ltd. All rights reserved.</p>
+        <p class="footer__note">Product previews are illustrative. Client work is shared privately unless permission is given.</p>
+      </div>
+    </footer>
   </div>
 
   <div class="modal" id="product-modal" hidden>

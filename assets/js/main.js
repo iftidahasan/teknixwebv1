@@ -560,8 +560,24 @@
     });
   }
 
-  /* CTA topic pre-selection. The contact form is added in wave 7; until then,
-     anchors keep their normal navigation behaviour. */
+  /* CTA topic pre-selection. The form is present in the final page; if it were
+     absent, anchors keep their normal navigation behaviour. */
+
+  function syncSelectedTopicBadge() {
+    var select = document.getElementById("inq-topic");
+    var badge = document.getElementById("form-selected-badge");
+    if (!select || !badge) return;
+
+    var selected = select.options[select.selectedIndex];
+    if (!selected || !selected.value) {
+      badge.textContent = "";
+      badge.hidden = true;
+      return;
+    }
+
+    badge.textContent = "Selected: " + selected.textContent.trim();
+    badge.hidden = false;
+  }
 
   function selectInquiryTopic(topic) {
     var contact = document.getElementById("contact");
@@ -570,7 +586,6 @@
     if (!contact || !form) return false;
 
     var select = document.getElementById("inq-topic");
-    var badge = document.getElementById("form-selected-badge");
     var matched = false;
 
     if (select) {
@@ -586,11 +601,7 @@
         if (fallback) select.value = fallback.value;
       }
 
-      if (badge) {
-        var selected = select.options[select.selectedIndex];
-        badge.textContent = selected ? selected.textContent.trim() : topic;
-        badge.hidden = false;
-      }
+      syncSelectedTopicBadge();
     }
 
     var behavior = reduceMotion.matches ? "auto" : "smooth";
@@ -613,6 +624,293 @@
       event.preventDefault();
     }
   });
+
+  /* ------------------------------------------------------------------
+     Contact: email-draft form and clipboard helpers
+     No network request is made. Mailto drafts are never sent by the page.
+     ------------------------------------------------------------------ */
+
+  var CONTACT_EMAIL = "hello@teknixinfosys.com";
+  var toast = document.getElementById("toast");
+  var toastTimer = null;
+
+  function showToast(message) {
+    if (!toast) return;
+    toast.textContent = message;
+    toast.hidden = false;
+    if (toastTimer) window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(function () {
+      toast.hidden = true;
+    }, 4200);
+  }
+
+  if (toast) {
+    toast.addEventListener("click", function () {
+      toast.hidden = true;
+    });
+  }
+
+  function legacyCopy(text) {
+    return new Promise(function (resolve, reject) {
+      var region = document.createElement("textarea");
+      region.value = text;
+      region.setAttribute("readonly", "");
+      region.style.position = "fixed";
+      region.style.top = "-1000px";
+      region.style.opacity = "0";
+      document.body.appendChild(region);
+      region.select();
+
+      var copied = false;
+      try {
+        copied = document.execCommand("copy");
+      } catch (error) {
+        copied = false;
+      }
+
+      document.body.removeChild(region);
+      if (copied) resolve();
+      else reject(new Error("Clipboard unavailable"));
+    });
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text).catch(function () {
+        return legacyCopy(text);
+      });
+    }
+    return legacyCopy(text);
+  }
+
+  document.addEventListener("click", function (event) {
+    var button = event.target.closest("[data-copy-email]");
+    if (!button) return;
+
+    copyText(CONTACT_EMAIL)
+      .then(function () {
+        showToast("Email address copied.");
+      })
+      .catch(function () {
+        showToast("Could not copy automatically. The address is " + CONTACT_EMAIL + ".");
+      });
+  });
+
+  var inquiryForm = document.getElementById("inquiry-form");
+  var inqName = document.getElementById("inq-name");
+  var inqEmail = document.getElementById("inq-email");
+  var inqCompany = document.getElementById("inq-company");
+  var inqTopic = document.getElementById("inq-topic");
+  var inqMessage = document.getElementById("inq-message");
+  var formStatus = document.getElementById("form-status");
+  var draftPanel = document.getElementById("draft-panel");
+  var draftOpen = document.getElementById("draft-open");
+  var draftCopy = document.getElementById("draft-copy");
+  var draftPreview = document.getElementById("draft-preview");
+  var draftReady = false;
+  var currentDraftText = "";
+
+  function fieldErrorElement(field) {
+    return document.getElementById(field.id + "-error");
+  }
+
+  function setFieldError(field, message) {
+    var errorElement = fieldErrorElement(field);
+    if (errorElement) {
+      errorElement.textContent = message;
+      errorElement.hidden = false;
+    }
+    field.setAttribute("aria-invalid", "true");
+  }
+
+  function clearFieldError(field) {
+    var errorElement = fieldErrorElement(field);
+    if (errorElement) {
+      errorElement.textContent = "";
+      errorElement.hidden = true;
+    }
+    field.removeAttribute("aria-invalid");
+  }
+
+  function setFormStatus(message, type) {
+    if (!formStatus) return;
+    formStatus.textContent = message;
+    formStatus.className = "form-status form-status--" + type;
+    formStatus.hidden = false;
+  }
+
+  function hideFormStatus() {
+    if (!formStatus) return;
+    formStatus.textContent = "";
+    formStatus.className = "form-status";
+    formStatus.hidden = true;
+  }
+
+  function hideErrorStatus() {
+    if (formStatus && !formStatus.hidden && formStatus.classList.contains("form-status--error")) {
+      hideFormStatus();
+    }
+  }
+
+  function resetDraft() {
+    if (!draftReady) return;
+    draftReady = false;
+    currentDraftText = "";
+    if (draftPanel) draftPanel.hidden = true;
+    if (draftPreview) draftPreview.textContent = "";
+    if (draftOpen) draftOpen.removeAttribute("href");
+    if (formStatus && formStatus.classList.contains("form-status--info")) hideFormStatus();
+  }
+
+  [inqName, inqEmail, inqCompany, inqTopic, inqMessage].forEach(function (field) {
+    if (!field) return;
+    var handleEdit = function () {
+      clearFieldError(field);
+      hideErrorStatus();
+      resetDraft();
+    };
+    field.addEventListener("input", handleEdit);
+    field.addEventListener("change", handleEdit);
+  });
+
+  if (inqTopic) {
+    inqTopic.addEventListener("change", syncSelectedTopicBadge);
+  }
+
+  syncSelectedTopicBadge();
+
+  function validateInquiry() {
+    var invalid = [];
+
+    [inqName, inqEmail, inqCompany, inqTopic, inqMessage].forEach(function (field) {
+      if (field) clearFieldError(field);
+    });
+    hideFormStatus();
+
+    var nameValue = inqName ? inqName.value.trim() : "";
+    var emailValue = inqEmail ? inqEmail.value.trim() : "";
+    var companyValue = inqCompany ? inqCompany.value.trim() : "";
+    var topicValue = inqTopic ? inqTopic.value : "";
+    var messageValue = inqMessage ? inqMessage.value.trim() : "";
+
+    if (nameValue.length < 2) {
+      setFieldError(inqName, "Enter your name (at least 2 characters).");
+      invalid.push(inqName);
+    }
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailValue) || emailValue.length > 254) {
+      setFieldError(inqEmail, "Enter a valid email address, such as name@company.com.");
+      invalid.push(inqEmail);
+    }
+
+    if (companyValue.length > 120) {
+      setFieldError(inqCompany, "Keep the company name under 120 characters.");
+      invalid.push(inqCompany);
+    }
+
+    if (!topicValue) {
+      setFieldError(inqTopic, "Choose a topic so we can route your message.");
+      invalid.push(inqTopic);
+    }
+
+    if (messageValue.length < 20) {
+      setFieldError(inqMessage, "Share at least 20 characters about the workflow or project.");
+      invalid.push(inqMessage);
+    } else if (messageValue.length > 2000) {
+      setFieldError(inqMessage, "Keep the message under 2,000 characters.");
+      invalid.push(inqMessage);
+    }
+
+    return {
+      invalid: invalid,
+      values: {
+        name: nameValue,
+        email: emailValue,
+        company: companyValue,
+        topic: topicValue,
+        message: messageValue
+      }
+    };
+  }
+
+  if (inquiryForm) {
+    inquiryForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      var result = validateInquiry();
+
+      if (result.invalid.length) {
+        setFormStatus(
+          "Please fix the highlighted " + (result.invalid.length === 1 ? "field" : "fields") + ".",
+          "error"
+        );
+        result.invalid[0].focus();
+        return;
+      }
+
+      var values = result.values;
+      var subject = "Website inquiry — " + values.topic + " — " + values.name;
+      var bodyLines = [
+        "Name: " + values.name,
+        "Email: " + values.email,
+        "Company: " + (values.company || "Not provided"),
+        "Topic: " + values.topic,
+        "",
+        "Project context:",
+        values.message,
+        "",
+        "Prepared from the TekNix InfoSys Ltd. website inquiry form.",
+        "This draft is only sent when you press Send in your email app."
+      ];
+      var body = bodyLines.join("\r\n");
+      var mailto =
+        "mailto:" +
+        CONTACT_EMAIL +
+        "?subject=" +
+        encodeURIComponent(subject) +
+        "&body=" +
+        encodeURIComponent(body);
+
+      currentDraftText =
+        "To: " + CONTACT_EMAIL + "\nSubject: " + subject + "\n\n" + body;
+      draftReady = true;
+
+      if (draftOpen) draftOpen.href = mailto;
+      if (draftPreview) draftPreview.textContent = currentDraftText;
+      if (draftPanel) draftPanel.hidden = false;
+
+      setFormStatus(
+        "Draft ready — nothing has been sent. Open it in your email app or copy the text below.",
+        "info"
+      );
+
+      if (formStatus) formStatus.focus();
+
+      if (draftPanel) {
+        var behavior = reduceMotion.matches ? "auto" : "smooth";
+        window.setTimeout(function () {
+          draftPanel.scrollIntoView({ behavior: behavior, block: "nearest" });
+        }, 60);
+      }
+    });
+  }
+
+  if (draftCopy) {
+    draftCopy.addEventListener("click", function () {
+      if (!draftReady || !currentDraftText) {
+        showToast("Prepare a draft first.");
+        return;
+      }
+
+      copyText(currentDraftText)
+        .then(function () {
+          showToast("Draft copied. Nothing has been sent yet.");
+        })
+        .catch(function () {
+          showToast("Could not copy automatically. Open the preview and copy the text.");
+        });
+    });
+  }
 
   /* Expose a tiny API for later waves and inline-free event wiring. */
   window.TekNix = window.TekNix || {};
