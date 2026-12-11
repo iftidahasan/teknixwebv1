@@ -203,10 +203,12 @@ Each wave is implemented, verified, and committed separately. No blind full rewr
   - No console errors or overflow at required widths.
 
 ### Wave 4 — Custom development services
-- [ ] Four service cards (websites, web apps/portals, SaaS engineering, internal systems)
-- [ ] Outcome-focused copy, CTAs pre-select inquiry topic
-- [ ] Responsive card grid
-- [ ] Verify topic selection
+- [x] Four service cards (websites, web apps/portals, SaaS engineering, internal systems)
+- [x] Outcome-focused copy, CTAs pre-select inquiry topic
+- [x] Responsive card grid
+- [x] Verify topic selection
+  - Wave 4 check: 4 cards, 5 topic triggers, 2-column desktop, 1-column at 390/320, no overflow or console errors.
+  - Topic wiring is confirmed end-to-end in Wave 7 once the form exists.
 
 ### Wave 5 — Automation section
 - [ ] Capability content, honest copy

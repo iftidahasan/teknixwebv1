@@ -2157,3 +2157,200 @@ address {
     width: 100%;
   }
 }
+
+/* ==========================================================================
+   Wave 4: custom engineering services
+   ========================================================================== */
+
+.service-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  align-self: flex-start;
+  padding: 0.45rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  line-height: 1.4;
+}
+
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.1rem;
+  margin-top: 2.4rem;
+}
+
+.service-card {
+  --service: var(--accent-text);
+  --service-soft: var(--accent-soft);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: clamp(1.2rem, 2.4vw, 1.55rem);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-xs);
+  transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease), transform 0.2s var(--ease);
+}
+
+.service-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: linear-gradient(90deg, var(--service), transparent 72%);
+  opacity: 0.85;
+}
+
+.service-card:hover {
+  border-color: color-mix(in srgb, var(--service) 38%, var(--border));
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+.service-card--cyan {
+  --service: var(--cyan);
+  --service-soft: var(--cyan-soft);
+}
+
+.service-card--emerald {
+  --service: var(--emerald);
+  --service-soft: var(--emerald-soft);
+}
+
+.service-card--amber {
+  --service: var(--amber);
+  --service-soft: var(--amber-soft);
+}
+
+.service-card__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.service-card__icon {
+  display: grid;
+  width: 2.8rem;
+  height: 2.8rem;
+  place-items: center;
+  border-radius: 0.8rem;
+  background: var(--service-soft);
+  color: var(--service);
+}
+
+.service-card__icon svg {
+  width: 1.35rem;
+  height: 1.35rem;
+}
+
+.service-card__number {
+  padding: 0.18rem 0.4rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text-subtle);
+  font-size: 0.58rem;
+  line-height: 1.4;
+}
+
+.service-card h3 {
+  margin-top: 1.2rem;
+  font-size: clamp(1.12rem, 2vw, 1.32rem);
+}
+
+.service-card > p {
+  margin-top: 0.55rem;
+  color: var(--text-muted);
+  font-size: 0.84rem;
+  line-height: 1.68;
+}
+
+.service-outcome {
+  margin-top: 0.95rem;
+  padding: 0.55rem 0.7rem;
+  border-left: 2px solid var(--service);
+  border-radius: 0 7px 7px 0;
+  background: linear-gradient(90deg, var(--service-soft), transparent);
+  color: var(--text-muted);
+  font-size: 0.76rem;
+  line-height: 1.5;
+}
+
+.service-outcome span {
+  display: block;
+  margin-bottom: 0.08rem;
+  color: var(--service);
+  font-family: var(--font-mono);
+  font-size: 0.54rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.service-card .tag-list {
+  margin-top: 0.95rem;
+}
+
+.service-card__cta {
+  display: flex;
+  align-items: flex-end;
+  margin-top: auto;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.service-card__cta .text-link {
+  min-height: 2.75rem;
+  font-size: 0.8rem;
+}
+
+.service-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  margin-top: 1.5rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--border);
+}
+
+.service-foot p {
+  color: var(--text-muted);
+  font-size: 0.82rem;
+}
+
+.service-foot .text-link {
+  min-height: 2.75rem;
+  font-size: 0.8rem;
+}
+
+@media (max-width: 760px) {
+  .service-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .service-card__cta .text-link {
+    min-height: 2.5rem;
+  }
+}
+
+@media (max-width: 520px) {
+  .service-note {
+    width: 100%;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .service-foot {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
