@@ -482,6 +482,42 @@
     setAutomationFlow("commerce");
   }
 
+  /* Work showcase filter */
+
+  var workFilterButtons = Array.prototype.slice.call(document.querySelectorAll("[data-work-filter]"));
+  var workCards = Array.prototype.slice.call(document.querySelectorAll(".work-card[data-work-cat]"));
+  var workFilterStatus = document.getElementById("work-filter-status");
+
+  function filterWork(key) {
+    var visibleCount = 0;
+
+    workFilterButtons.forEach(function (button) {
+      button.setAttribute("aria-pressed", String(button.getAttribute("data-work-filter") === key));
+    });
+
+    workCards.forEach(function (card) {
+      var categories = (card.getAttribute("data-work-cat") || "").split(/\s+/);
+      var visible = key === "all" || categories.indexOf(key) !== -1;
+      card.hidden = !visible;
+      if (visible) visibleCount += 1;
+    });
+
+    if (workFilterStatus) {
+      var workLabels = { products: "Products", web: "Web & commerce", automation: "Automation" };
+      workFilterStatus.textContent =
+        key === "all"
+          ? "Showing all " + visibleCount + " items."
+          : "Showing " + visibleCount + " item" + (visibleCount === 1 ? "" : "s") +
+            " in " + (workLabels[key] || key) + ".";
+    }
+  }
+
+  workFilterButtons.forEach(function (button) {
+    button.addEventListener("click", function () {
+      filterWork(button.getAttribute("data-work-filter"));
+    });
+  });
+
   /* Header scroll state */
 
   if (header) {

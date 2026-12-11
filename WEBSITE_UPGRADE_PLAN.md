@@ -219,10 +219,13 @@ Each wave is implemented, verified, and committed separately. No blind full rewr
     static fallback flow exists in HTML for no-JS readers; no console errors or 320px overflow.
 
 ### Wave 6 — Work showcase
-- [ ] Filters with `aria-pressed`, live count
-- [ ] Product cards + solution patterns with accurate status labels
-- [ ] Illustrative CSS previews, no fake URLs/metrics
-- [ ] Verify filtering/responsive grid
+- [x] Filters with `aria-pressed`, live count
+- [x] Product cards + solution patterns with accurate status labels
+- [x] Illustrative CSS previews, no fake URLs/metrics
+- [x] Verify filtering/responsive grid
+  - Playwright: Products (3), Web & commerce (2), Automation (2), All (6); `aria-pressed`
+    and live status text update; work cards reopen the product dialog; no console errors or overflow.
+  - Previews use the `Illustrative` label; the policy line states client work is shared privately.
 
 ### Wave 7 — Contact, form, footer
 - [ ] Honest email-draft form; no fake success/reference ID
