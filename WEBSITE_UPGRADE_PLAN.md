@@ -193,11 +193,14 @@ Each wave is implemented, verified, and committed separately. No blind full rewr
   - Scrollspy waits for later sections; active-section state wired via IntersectionObserver.
 
 ### Wave 3 — SaaS product suite
-- [ ] Product filters with `aria-pressed` and live announcement
-- [ ] Product cards, status labels, verified-safe copy
-- [ ] Accessible product modal (focus trap, Escape, restore focus, `inert` background)
-- [ ] Engagement model strip, no prices
-- [ ] Verify filters/modal on desktop and mobile
+- [x] Product filters with `aria-pressed` and live announcement
+- [x] Product cards, status labels, verified-safe copy
+- [x] Accessible product modal (focus trap, Escape, restore focus, `inert` background)
+- [x] Engagement model strip, no prices
+- [x] Verify filters/modal on desktop and mobile
+  - Playwright: all four filter states, live status text, six modal features, `inert` page,
+    scroll lock, Escape close, focus restoration; hero detail anchors open the dialog without navigating.
+  - No console errors or overflow at required widths.
 
 ### Wave 4 — Custom development services
 - [ ] Four service cards (websites, web apps/portals, SaaS engineering, internal systems)

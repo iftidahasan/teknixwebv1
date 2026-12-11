@@ -158,6 +158,243 @@
     });
   }
 
+  /* Product catalogue and accessible detail dialog */
+
+  var productCatalog = {
+    texrp: {
+      badge: "Enterprise operations SaaS",
+      title: "TexRP",
+      subtitle: "Multi-branch inventory, POS billing, purchasing, and financial visibility.",
+      description:
+        "TexRP brings day-to-day retail and business operations into one system: stock across warehouses, point-of-sale billing, supplier ledgers, staff permissions, and reporting that stays close to the underlying transactions.",
+      features: [
+        "Multi-branch and warehouse stock control",
+        "POS billing, invoicing, and tax summaries",
+        "Supplier purchase orders and due ledgers",
+        "Role-based permissions and audit trail",
+        "Profit, expense, and operational reporting",
+        "Integration options for online storefronts"
+      ],
+      licensing:
+        "Available through Starter, Business, and Enterprise engagement options. Final scope, deployment model, and commercial details are confirmed after discovery.",
+      ctaTopic: "TexRP demo",
+      ctaLabel: "Request a TexRP demo"
+    },
+    rentex: {
+      badge: "Rental and asset SaaS",
+      title: "RenTEX",
+      subtitle: "Booking lifecycles, asset availability, and recurring billing in one place.",
+      description:
+        "RenTEX is built for rental, fleet, and property operations that need to see availability clearly and keep agreements, deposits, maintenance, and invoices connected to the same asset record.",
+      features: [
+        "Real-time availability and booking calendar",
+        "Digital agreements and deposit tracking",
+        "Recurring billing and overdue reminders",
+        "Check-out and check-in inspection records",
+        "Maintenance schedules and service logs",
+        "Per-asset utilisation and revenue reporting"
+      ],
+      licensing:
+        "Available through Starter, Business, and Enterprise engagement options. Plan fit depends on fleet or asset count, locations, and required integrations.",
+      ctaTopic: "RenTEX demo",
+      ctaLabel: "Request a RenTEX demo"
+    },
+    storeconnect: {
+      badge: "Storefront solution",
+      title: "StoreConnect",
+      subtitle: "A mobile-first storefront and catalog layer for retail teams.",
+      description:
+        "StoreConnect gives small retail teams a credible place to sell online without separating the catalog, orders, and stock into disconnected spreadsheets. It can stand alone or connect to TexRP where inventory sync is needed.",
+      features: [
+        "Mobile-first storefront and short checkout flow",
+        "Catalog feed sync for web and social channels",
+        "Order and fulfilment dashboard",
+        "Customer and discount code management",
+        "Optional two-way inventory connection to TexRP",
+        "Custom domain and deployment setup"
+      ],
+      licensing:
+        "Available as a one-time storefront setup or a managed engagement. Final scope, integrations, and commercial details are confirmed after discovery.",
+      ctaTopic: "StoreConnect demo",
+      ctaLabel: "Discuss a storefront"
+    }
+  };
+
+  var modal = document.getElementById("product-modal");
+  var page = document.getElementById("page");
+  var modalDialog = modal ? modal.querySelector(".modal__dialog") : null;
+  var modalBadge = document.getElementById("modal-badge");
+  var modalTitle = document.getElementById("modal-title");
+  var modalSubtitle = document.getElementById("modal-subtitle");
+  var modalDescription = document.getElementById("modal-description");
+  var modalFeatures = document.getElementById("modal-features");
+  var modalLicensing = document.getElementById("modal-licensing");
+  var modalCta = document.getElementById("modal-cta");
+  var currentProduct = null;
+  var lastProductTrigger = null;
+
+  function buildFeatureItem(text) {
+    var item = document.createElement("li");
+    var icon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    icon.setAttribute("viewBox", "0 0 24 24");
+    icon.setAttribute("fill", "none");
+    icon.setAttribute("stroke", "currentColor");
+    icon.setAttribute("stroke-width", "2.2");
+    icon.setAttribute("stroke-linecap", "round");
+    icon.setAttribute("stroke-linejoin", "round");
+    icon.setAttribute("aria-hidden", "true");
+
+    var path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    path.setAttribute("d", "m5 12 4 4L19 7");
+    icon.appendChild(path);
+
+    var label = document.createElement("span");
+    label.textContent = text;
+    item.appendChild(icon);
+    item.appendChild(label);
+    return item;
+  }
+
+  function openProductModal(key, trigger) {
+    var data = productCatalog[key];
+    if (!modal || !data) return false;
+
+    currentProduct = data;
+    lastProductTrigger = trigger || document.activeElement;
+
+    if (modalBadge) modalBadge.textContent = data.badge;
+    if (modalTitle) modalTitle.textContent = data.title;
+    if (modalSubtitle) modalSubtitle.textContent = data.subtitle;
+    if (modalDescription) modalDescription.textContent = data.description;
+    if (modalLicensing) modalLicensing.textContent = data.licensing;
+    if (modalCta) modalCta.textContent = data.ctaLabel;
+
+    if (modalFeatures) {
+      modalFeatures.textContent = "";
+      data.features.forEach(function (feature) {
+        modalFeatures.appendChild(buildFeatureItem(feature));
+      });
+    }
+
+    modal.hidden = false;
+    document.body.classList.add("no-scroll");
+    if (page) page.inert = true;
+
+    window.requestAnimationFrame(function () {
+      var closeButton = modal.querySelector("[data-modal-close].icon-btn");
+      if (closeButton) closeButton.focus();
+      else if (modalDialog) modalDialog.focus();
+    });
+
+    return true;
+  }
+
+  function closeProductModal(restoreFocus) {
+    if (!modal || modal.hidden) return;
+    modal.hidden = true;
+    document.body.classList.remove("no-scroll");
+    if (page) page.inert = false;
+
+    if (restoreFocus !== false && lastProductTrigger && document.contains(lastProductTrigger)) {
+      lastProductTrigger.focus();
+    }
+  }
+
+  if (modal) {
+    modal.addEventListener("click", function (event) {
+      if (event.target.closest("[data-modal-close]")) {
+        closeProductModal(true);
+      }
+    });
+
+    if (modalCta) {
+      modalCta.addEventListener("click", function () {
+        var topic = currentProduct ? currentProduct.ctaTopic : "Product fit discussion";
+        closeProductModal(false);
+        window.setTimeout(function () {
+          selectInquiryTopic(topic);
+        }, 0);
+      });
+    }
+
+    document.addEventListener("keydown", function (event) {
+      if (modal.hidden) return;
+
+      if (event.key === "Escape") {
+        event.preventDefault();
+        closeProductModal(true);
+        return;
+      }
+
+      if (event.key !== "Tab" || !modalDialog) return;
+
+      var focusable = Array.prototype.slice.call(
+        modalDialog.querySelectorAll(
+          'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        )
+      ).filter(function (element) {
+        return element.offsetParent !== null;
+      });
+
+      if (!focusable.length) return;
+
+      var first = focusable[0];
+      var last = focusable[focusable.length - 1];
+
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    });
+  }
+
+  document.addEventListener("click", function (event) {
+    var trigger = event.target.closest("[data-product-open]");
+    if (!trigger) return;
+
+    if (openProductModal(trigger.getAttribute("data-product-open"), trigger)) {
+      event.preventDefault();
+    }
+  });
+
+  /* Product filters */
+
+  var productFilterButtons = Array.prototype.slice.call(document.querySelectorAll("[data-product-filter]"));
+  var productCards = Array.prototype.slice.call(document.querySelectorAll(".product-card[data-product]"));
+  var productFilterStatus = document.getElementById("product-filter-status");
+
+  function filterProducts(key) {
+    var visibleCount = 0;
+
+    productFilterButtons.forEach(function (button) {
+      button.setAttribute("aria-pressed", String(button.getAttribute("data-product-filter") === key));
+    });
+
+    productCards.forEach(function (card) {
+      var visible = key === "all" || card.getAttribute("data-product") === key;
+      card.hidden = !visible;
+      if (visible) visibleCount += 1;
+    });
+
+    if (productFilterStatus) {
+      if (key === "all") {
+        productFilterStatus.textContent = "Showing all " + visibleCount + " products.";
+      } else {
+        var label = key === "storeconnect" ? "StoreConnect" : key === "texrp" ? "TexRP" : "RenTEX";
+        productFilterStatus.textContent = "Showing " + visibleCount + " product: " + label + ".";
+      }
+    }
+  }
+
+  productFilterButtons.forEach(function (button) {
+    button.addEventListener("click", function () {
+      filterProducts(button.getAttribute("data-product-filter"));
+    });
+  });
+
   /* Header scroll state */
 
   if (header) {
