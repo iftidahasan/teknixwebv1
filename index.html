@@ -675,6 +675,100 @@
           </div>
         </div>
       </section>
+
+      <section class="section section--grid automation" id="automation" aria-labelledby="automation-title">
+        <div class="container automation__grid">
+          <div class="automation__content">
+            <div class="section-head">
+              <p class="eyebrow">Workflow &amp; integration engineering</p>
+              <h2 class="section-title" id="automation-title">Make the handoffs automatic.</h2>
+              <p class="section-lead">
+                We connect the tools you already use so orders, invoices, updates, and reports move without someone copying and pasting between tabs.
+              </p>
+            </div>
+
+            <div class="capability-list">
+              <article class="capability capability--brand">
+                <span class="capability__dot" aria-hidden="true"></span>
+                <div>
+                  <h3>Order &amp; lead routing</h3>
+                  <p>Capture from web forms, storefronts, and messaging channels, then route each item to the right queue or system.</p>
+                </div>
+              </article>
+              <article class="capability capability--cyan">
+                <span class="capability__dot" aria-hidden="true"></span>
+                <div>
+                  <h3>API bridges &amp; sync</h3>
+                  <p>Connect payment, courier, accounting, and internal systems with retries and human checkpoints where they matter.</p>
+                </div>
+              </article>
+              <article class="capability capability--emerald">
+                <span class="capability__dot" aria-hidden="true"></span>
+                <div>
+                  <h3>Operational reporting</h3>
+                  <p>Schedule the summaries and alerts your team needs, without adding another dashboard to check every morning.</p>
+                </div>
+              </article>
+            </div>
+
+            <div class="automation__actions">
+              <button class="btn btn--primary" type="button" data-topic="Workflow automation">
+                Map an automation
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </button>
+              <p class="automation__note">Designed for the unhappy path too: retries, alerts, and a manual override when needed.</p>
+            </div>
+          </div>
+
+          <div class="simulator" aria-labelledby="simulator-title">
+            <div class="simulator__head">
+              <div>
+                <p class="simulator__kicker mono">Interactive workflow preview</p>
+                <h3 id="simulator-title">Choose a workflow blueprint</h3>
+              </div>
+              <span class="badge badge--emerald">Illustrative</span>
+            </div>
+
+            <div class="preset-tabs" role="group" aria-label="Workflow presets">
+              <button class="preset-btn" type="button" data-automation-flow="commerce" aria-pressed="true">Order → ERP</button>
+              <button class="preset-btn" type="button" data-automation-flow="rental" aria-pressed="false">Booking → billing</button>
+              <button class="preset-btn" type="button" data-automation-flow="ops" aria-pressed="false">Lead → triage</button>
+            </div>
+
+            <ol class="flow" id="automation-flow">
+              <li class="flow__node">
+                <div>
+                  <span class="flow__step">01 · Trigger</span>
+                  <p class="flow__title">New order captured</p>
+                </div>
+                <span class="flow__meta">Web or social</span>
+              </li>
+              <li class="flow__node">
+                <div>
+                  <span class="flow__step">02 · Sync</span>
+                  <p class="flow__title">Stock reserved &amp; invoice created</p>
+                </div>
+                <span class="flow__meta">ERP ledger</span>
+              </li>
+              <li class="flow__node">
+                <div>
+                  <span class="flow__step">03 · Dispatch</span>
+                  <p class="flow__title">Courier consignment created</p>
+                </div>
+                <span class="flow__meta">Status + receipt</span>
+              </li>
+            </ol>
+
+            <div class="simulator__foot">
+              <p id="automation-summary" role="status" aria-live="polite">
+                A web or social order becomes a reserved stock item, an invoice, and a courier handoff.
+              </p>
+              <button class="text-link" type="button" data-topic="Workflow automation">Build this <span aria-hidden="true">→</span></button>
+            </div>
+            <p class="simulator__disclaimer">Illustrative workflow. Final triggers, systems, and fallbacks are configured per project.</p>
+          </div>
+        </div>
+      </section>
     </main>
   </div>
 

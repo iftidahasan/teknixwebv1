@@ -211,10 +211,12 @@ Each wave is implemented, verified, and committed separately. No blind full rewr
   - Topic wiring is confirmed end-to-end in Wave 7 once the form exists.
 
 ### Wave 5 — Automation section
-- [ ] Capability content, honest copy
-- [ ] Pipeline simulator with presets, `aria-pressed`, live summary, reduced-motion handling
-- [ ] "Illustrative preview" label
-- [ ] Verify presets and keyboard access
+- [x] Capability content, honest copy
+- [x] Pipeline simulator with presets, `aria-pressed`, live summary, reduced-motion handling
+- [x] "Illustrative preview" label
+- [x] Verify presets and keyboard access
+  - Playwright: all three presets update nodes, summary live region, and pressed states;
+    static fallback flow exists in HTML for no-JS readers; no console errors or 320px overflow.
 
 ### Wave 6 — Work showcase
 - [ ] Filters with `aria-pressed`, live count

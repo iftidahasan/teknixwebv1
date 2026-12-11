@@ -395,6 +395,93 @@
     });
   });
 
+  /* Automation simulator (illustrative, clearly labelled) */
+
+  var automationFlows = {
+    commerce: {
+      summary: "A web or social order becomes a reserved stock item, an invoice, and a courier handoff.",
+      nodes: [
+        { step: "01 · Trigger", title: "New order captured", meta: "Web or social", tone: "brand" },
+        { step: "02 · Sync", title: "Stock reserved & invoice created", meta: "ERP ledger", tone: "cyan" },
+        { step: "03 · Dispatch", title: "Courier consignment created", meta: "Status + receipt", tone: "emerald" }
+      ]
+    },
+    rental: {
+      summary: "A confirmed booking locks the asset, records the agreement and deposit, then schedules billing and return reminders.",
+      nodes: [
+        { step: "01 · Trigger", title: "Booking confirmed", meta: "Asset locked", tone: "cyan" },
+        { step: "02 · Document", title: "Agreement & deposit recorded", meta: "PDF + ledger", tone: "brand" },
+        { step: "03 · Billing", title: "Invoice & return reminder scheduled", meta: "Scheduled", tone: "emerald" }
+      ]
+    },
+    ops: {
+      summary: "An inbound brief is captured, classified, and routed to the right owner with the next action already attached.",
+      nodes: [
+        { step: "01 · Intake", title: "Brief captured", meta: "Form or WhatsApp", tone: "brand" },
+        { step: "02 · Triage", title: "Request classified & summarised", meta: "Assisted", tone: "cyan" },
+        { step: "03 · Route", title: "Owner notified, next step created", meta: "CRM / task", tone: "emerald" }
+      ]
+    }
+  };
+
+  var automationButtons = Array.prototype.slice.call(document.querySelectorAll("[data-automation-flow]"));
+  var automationFlow = document.getElementById("automation-flow");
+  var automationSummary = document.getElementById("automation-summary");
+
+  function renderAutomationFlow(key) {
+    var flow = automationFlows[key];
+    if (!flow || !automationFlow) return;
+
+    automationFlow.textContent = "";
+
+    flow.nodes.forEach(function (node, index) {
+      var item = document.createElement("li");
+      item.className = "flow__node";
+      item.dataset.tone = node.tone;
+      item.style.setProperty("--i", String(index));
+
+      var copy = document.createElement("div");
+      var step = document.createElement("span");
+      step.className = "flow__step";
+      step.textContent = node.step;
+      var title = document.createElement("p");
+      title.className = "flow__title";
+      title.textContent = node.title;
+      copy.appendChild(step);
+      copy.appendChild(title);
+
+      var meta = document.createElement("span");
+      meta.className = "flow__meta";
+      meta.textContent = node.meta;
+
+      item.appendChild(copy);
+      item.appendChild(meta);
+      automationFlow.appendChild(item);
+    });
+
+    if (automationSummary) automationSummary.textContent = flow.summary;
+  }
+
+  function setAutomationFlow(key) {
+    if (!automationFlows[key]) return;
+
+    automationButtons.forEach(function (button) {
+      button.setAttribute("aria-pressed", String(button.getAttribute("data-automation-flow") === key));
+    });
+
+    renderAutomationFlow(key);
+  }
+
+  automationButtons.forEach(function (button) {
+    button.addEventListener("click", function () {
+      setAutomationFlow(button.getAttribute("data-automation-flow"));
+    });
+  });
+
+  if (automationFlow) {
+    setAutomationFlow("commerce");
+  }
+
   /* Header scroll state */
 
   if (header) {
