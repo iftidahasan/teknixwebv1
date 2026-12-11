@@ -45,7 +45,16 @@
 
   --container: 1200px;
   --gutter: clamp(1rem, 4vw, 2rem);
-  --section-space: clamp(4.5rem, 9vw, 7.5rem);
+  --header-height: 4.5rem;
+
+  /* Vertical rhythm: 8px base, 8/16/24/32/48/64 steps. */
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2rem;
+  --space-6: 3rem;
+  --space-8: 4rem;
+  --section-space: 4rem;
 
   --radius-xs: 8px;
   --radius-sm: 11px;
@@ -145,6 +154,19 @@
   --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.3);
   --shadow-md: 0 22px 55px -22px rgba(0, 0, 0, 0.65);
   --shadow-lg: 0 50px 120px -40px rgba(0, 0, 0, 0.85);
+}
+
+@media (max-width: 1024px) {
+  :root {
+    --section-space: 3rem;
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --header-height: 4rem;
+    --section-space: 2rem;
+  }
 }
 
 *,
@@ -351,7 +373,7 @@ address {
   flex-wrap: wrap;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 1.75rem;
+  gap: var(--space-4);
 }
 
 .split-head .section-head {
@@ -359,12 +381,12 @@ address {
 }
 
 .section-title {
-  margin-top: 0.75rem;
+  margin-top: var(--space-1);
   font-size: clamp(1.85rem, 3.6vw, 2.9rem);
 }
 
 .section-lead {
-  margin-top: 1rem;
+  margin-top: var(--space-2);
   max-width: 65ch;
   color: var(--text-muted);
   font-size: clamp(1rem, 1.5vw, 1.075rem);
@@ -886,8 +908,8 @@ address {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
-  min-height: 4.65rem;
+  gap: var(--space-2);
+  min-height: var(--header-height);
 }
 
 .brand {
@@ -1144,8 +1166,8 @@ address {
   display: grid;
   grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
   align-items: center;
-  gap: clamp(2.5rem, 5.5vw, 4.5rem);
-  padding-block: clamp(3.5rem, 7vw, 6.25rem) clamp(3.75rem, 8vw, 7rem);
+  gap: var(--space-4);
+  padding-block: var(--space-4) var(--space-8);
 }
 
 .hero__copy {
@@ -1160,7 +1182,7 @@ address {
 }
 
 .hero__title {
-  margin-top: 1.35rem;
+  margin-top: var(--space-2);
   max-width: 14.5ch;
   color: var(--text);
   font-size: clamp(2.35rem, 5.2vw, 4.2rem);
@@ -1175,7 +1197,7 @@ address {
 
 .hero__lead {
   max-width: 58ch;
-  margin-top: 1.45rem;
+  margin-top: var(--space-2);
   color: var(--text-muted);
   font-size: clamp(1rem, 1.4vw, 1.075rem);
   line-height: 1.72;
@@ -1189,16 +1211,16 @@ address {
 .hero__actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.7rem;
-  margin-top: 1.9rem;
+  gap: var(--space-1);
+  margin-top: var(--space-3);
 }
 
 .hero__pillars {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1rem;
-  margin-top: 2.6rem;
-  padding-top: 1.45rem;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+  padding-top: var(--space-2);
   border-top: 1px solid var(--border);
 }
 
@@ -1534,7 +1556,7 @@ address {
   }
 
   .header__inner {
-    min-height: 4.15rem;
+    min-height: var(--header-height);
   }
 
   .brand__mark {
@@ -1545,7 +1567,7 @@ address {
 
   .hero__inner {
     grid-template-columns: minmax(0, 1fr);
-    padding-block: 2.6rem 3.5rem;
+    padding-block: var(--space-4) var(--space-6);
   }
 
   .hero__title {
@@ -1555,16 +1577,16 @@ address {
 
   .hero__pillars {
     grid-template-columns: minmax(0, 1fr);
-    gap: 0.7rem;
-    margin-top: 2rem;
+    gap: var(--space-1);
+    margin-top: var(--space-4);
   }
 
   .hero__pillars > div {
     display: flex;
     align-items: baseline;
     justify-content: space-between;
-    gap: 1rem;
-    padding-bottom: 0.55rem;
+    gap: var(--space-2);
+    padding-bottom: var(--space-1);
     border-bottom: 1px solid var(--border-subtle);
   }
 
@@ -1676,8 +1698,8 @@ address {
 .approach-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0.85rem;
-  margin-top: 2.4rem;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
 }
 
 .principle {
@@ -1718,8 +1740,8 @@ address {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 1.5rem;
-  margin-top: 1.25rem;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
   padding: clamp(1.35rem, 3vw, 1.9rem);
   border: 1px solid color-mix(in srgb, var(--accent) 20%, var(--border));
   border-radius: var(--radius-lg);
@@ -1790,8 +1812,8 @@ address {
 .product-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.1rem;
-  margin-top: 2.4rem;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
 }
 
 .product-card {
@@ -1923,7 +1945,7 @@ address {
 /* Engagement models */
 
 .engagement {
-  margin-top: 3.5rem;
+  margin-top: var(--space-6);
   padding: clamp(1.25rem, 3vw, 1.9rem);
   border: 1px solid var(--border);
   border-radius: var(--radius-xl);
@@ -2280,8 +2302,8 @@ address {
 .service-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.1rem;
-  margin-top: 2.4rem;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
 }
 
 .service-card {
@@ -2416,9 +2438,9 @@ address {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.75rem 1.5rem;
-  margin-top: 1.5rem;
-  padding-top: 1.2rem;
+  gap: var(--space-1) var(--space-3);
+  margin-top: var(--space-4);
+  padding-top: var(--space-3);
   border-top: 1px solid var(--border);
 }
 
@@ -2463,7 +2485,7 @@ address {
   display: grid;
   grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
   align-items: start;
-  gap: clamp(2.5rem, 5vw, 4.5rem);
+  gap: var(--space-4);
 }
 
 .automation__content {
@@ -2773,8 +2795,8 @@ address {
 .work__policy {
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
-  margin-top: 0.9rem;
+  gap: var(--space-1);
+  margin-top: var(--space-2);
   padding: 0.42rem 0.7rem;
   border: 1px dashed var(--border-strong);
   border-radius: var(--radius-pill);
@@ -2795,8 +2817,8 @@ address {
 .work-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.1rem;
-  margin-top: 2.2rem;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
 }
 
 .work-card {
@@ -3355,7 +3377,7 @@ address {
   display: grid;
   grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
   align-items: start;
-  gap: clamp(2.5rem, 5vw, 4.5rem);
+  gap: var(--space-4);
 }
 
 .contact__copy {
@@ -3365,8 +3387,8 @@ address {
 
 .contact-methods {
   display: grid;
-  gap: 0.6rem;
-  margin-top: 2rem;
+  gap: var(--space-1);
+  margin-top: var(--space-4);
 }
 
 .contact-method {
@@ -3456,8 +3478,8 @@ address {
 
 .contact-points {
   display: grid;
-  gap: 0.55rem;
-  margin-top: 1.8rem;
+  gap: var(--space-1);
+  margin-top: var(--space-4);
 }
 
 .contact-points li {
@@ -3478,7 +3500,7 @@ address {
 }
 
 .contact-direct {
-  margin-top: 1.35rem;
+  margin-top: var(--space-3);
   color: var(--text-subtle);
   font-size: 0.8rem;
   line-height: 1.6;
