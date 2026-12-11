@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TekNix InfoSys Ltd. — SaaS Products &amp; Custom Software</title>
+  <meta name="description" content="TekNix InfoSys Ltd. builds TexRP, RenTEX, and StoreConnect, and engineers custom websites, web applications, internal systems, and workflow automation.">
+  <meta name="theme-color" content="#f6f7fb" id="theme-color">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="TekNix InfoSys Ltd.">
+  <meta property="og:title" content="TekNix InfoSys Ltd. — SaaS Products &amp; Custom Software">
+  <meta property="og:description" content="SaaS products and custom software built around your operations. Meet TexRP, RenTEX, and StoreConnect, or scope a custom build with TekNix InfoSys Ltd.">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" type="image/svg+xml" href="assets/brand/favicon.svg">
+  <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('teknix-theme');
+        var theme = saved === 'light' || saved === 'dark'
+          ? saved
+          : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.dataset.theme = theme;
+      } catch (error) {
+        document.documentElement.dataset.theme = 'light';
+      }
+    })();
+  </script>
+  <script src="assets/js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <div id="page">
+    <header class="site-header" id="top">
+      <div class="container header__inner">
+        <a class="brand" href="#top" aria-label="TekNix InfoSys Ltd. — back to top">
+          <span class="brand__mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 6h16"/>
+              <path d="M12 6v13"/>
+              <path d="M7 11l5 5 5-5" opacity=".72"/>
+              <circle cx="12" cy="19" r="1.35" fill="currentColor" stroke="none"/>
+            </svg>
+          </span>
+          <span class="brand__copy">
+            <span class="brand__name">TekNix <span>InfoSys</span></span>
+            <span class="brand__tagline">Ltd. · SaaS &amp; engineering</span>
+          </span>
+        </a>
+
+        <nav class="desktop-nav" aria-label="Primary">
+          <a class="nav-link" href="#products">Products</a>
+          <a class="nav-link" href="#services">Custom development</a>
+          <a class="nav-link" href="#automation">Automation</a>
+          <a class="nav-link" href="#work">Work</a>
+          <a class="nav-link" href="#contact">Contact</a>
+        </nav>
+
+        <div class="header__actions">
+          <button class="icon-btn theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">
+            <svg class="theme-icon theme-icon--moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20.6 14.2A8.5 8.5 0 0 1 9.8 3.4 8.8 8.8 0 1 0 20.6 14.2Z"/>
+            </svg>
+            <svg class="theme-icon theme-icon--sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+            </svg>
+          </button>
+
+          <button class="btn btn--primary btn--sm header__cta" type="button" data-topic="Custom software project">
+            Start a project
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6"/>
+            </svg>
+          </button>
+
+          <button class="icon-btn menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open navigation menu">
+            <svg class="menu-icon menu-icon--open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+              <path d="M4 7h16M4 12h16M4 17h16"/>
+            </svg>
+            <svg class="menu-icon menu-icon--close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+              <path d="M6 6l12 12M18 6 6 18"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="mobile-menu" id="mobile-menu" hidden>
+        <nav class="container mobile-nav" aria-label="Mobile primary">
+          <a class="mobile-nav__link" href="#products">Products <span>SaaS suite</span></a>
+          <a class="mobile-nav__link" href="#services">Custom development <span>Web, apps &amp; systems</span></a>
+          <a class="mobile-nav__link" href="#automation">Automation <span>APIs &amp; workflows</span></a>
+          <a class="mobile-nav__link" href="#work">Work <span>Products &amp; patterns</span></a>
+          <a class="mobile-nav__link" href="#contact">Contact <span>Start a conversation</span></a>
+          <button class="btn btn--primary btn--block mobile-nav__cta" type="button" data-topic="Custom software project">
+            Start a project
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6"/>
+            </svg>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero__ambient" aria-hidden="true"></div>
+        <div class="container hero__inner">
+          <div class="hero__copy">
+            <p class="badge hero__badge"><span class="status-dot" aria-hidden="true"></span> TekNix InfoSys Ltd. · Product &amp; engineering parent</p>
+            <h1 class="hero__title" id="hero-title">SaaS products and custom software <span>built around your operations.</span></h1>
+            <p class="hero__lead">
+              TekNix InfoSys Ltd. is the technology company behind <strong>TexRP</strong> and <strong>RenTEX</strong> — and a hands-on
+              engineering partner for web applications, storefronts, internal systems, and workflow automation.
+            </p>
+            <div class="hero__actions">
+              <button class="btn btn--primary btn--lg" type="button" data-topic="Custom software project">
+                Start a project
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14M13 6l6 6-6 6"/>
+                </svg>
+              </button>
+              <a class="btn btn--secondary btn--lg" href="#products">
+                Explore products
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 5v14M6 13l6 6 6-6"/>
+                </svg>
+              </a>
+            </div>
+
+            <dl class="hero__pillars">
+              <div>
+                <dt>SaaS suite</dt>
+                <dd>TexRP · RenTEX · StoreConnect</dd>
+              </div>
+              <div>
+                <dt>Custom engineering</dt>
+                <dd>Websites, apps &amp; portals</dd>
+              </div>
+              <div>
+                <dt>Automation</dt>
+                <dd>APIs &amp; operational workflows</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="hero__preview">
+            <div class="preview-card" aria-labelledby="preview-title">
+              <div class="preview-card__bar">
+                <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="preview-card__path mono">teknix.ecosystem</span>
+                <span class="badge badge--accent preview-card__status">Interactive</span>
+              </div>
+
+              <h2 class="visually-hidden" id="preview-title">TekNix capabilities preview</h2>
+
+              <div class="preview-tabs" role="tablist" aria-label="TekNix capabilities preview" id="preview-tabs">
+                <button class="preview-tab" id="hero-tab-saas" type="button" role="tab" aria-selected="true" aria-controls="hero-panel-saas" tabindex="0">
+                  SaaS products
+                </button>
+                <button class="preview-tab" id="hero-tab-custom" type="button" role="tab" aria-selected="false" aria-controls="hero-panel-custom" tabindex="-1">
+                  Custom &amp; automation
+                </button>
+              </div>
+
+              <div class="preview-panel" id="hero-panel-saas" role="tabpanel" aria-labelledby="hero-tab-saas" tabindex="0">
+                <div class="preview-item">
+                  <div class="preview-item__head">
+                    <span class="monogram monogram--brand" aria-hidden="true">TX</span>
+                    <div class="preview-item__copy">
+                      <h3>TexRP</h3>
+                      <p>Retail &amp; business operations</p>
+                    </div>
+                    <a class="mini-link" href="#products" data-product-open="texrp">Details <span aria-hidden="true">→</span></a>
+                  </div>
+                  <div class="tag-list">
+                    <span class="tag">Inventory</span>
+                    <span class="tag">POS</span>
+                    <span class="tag">Reporting</span>
+                  </div>
+                </div>
+
+                <div class="preview-item">
+                  <div class="preview-item__head">
+                    <span class="monogram monogram--cyan" aria-hidden="true">RX</span>
+                    <div class="preview-item__copy">
+                      <h3>RenTEX</h3>
+                      <p>Rental &amp; asset operations</p>
+                    </div>
+                    <a class="mini-link" href="#products" data-product-open="rentex">Details <span aria-hidden="true">→</span></a>
+                  </div>
+                  <div class="tag-list">
+                    <span class="tag">Bookings</span>
+                    <span class="tag">Assets</span>
+                    <span class="tag">Billing</span>
+                  </div>
+                </div>
+
+                <div class="preview-item">
+                  <div class="preview-item__head">
+                    <span class="monogram monogram--slate" aria-hidden="true">SC</span>
+                    <div class="preview-item__copy">
+                      <h3>StoreConnect</h3>
+                      <p>Storefront &amp; catalog sync</p>
+                    </div>
+                    <a class="mini-link" href="#products" data-product-open="storeconnect">Details <span aria-hidden="true">→</span></a>
+                  </div>
+                  <div class="tag-list">
+                    <span class="tag">Web storefront</span>
+                    <span class="tag">Catalog</span>
+                    <span class="tag">Orders</span>
+                  </div>
+                </div>
+
+                <div class="preview-note">
+                  <span>Not sure which product fits?</span>
+                  <button class="preview-note__link" type="button" data-topic="Product fit discussion">Talk it through <span aria-hidden="true">→</span></button>
+                </div>
+              </div>
+
+              <div class="preview-panel" id="hero-panel-custom" role="tabpanel" aria-labelledby="hero-tab-custom" tabindex="0" hidden>
+                <div class="preview-item">
+                  <div class="preview-item__head">
+                    <span class="monogram monogram--brand" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20V9l6-4 6 4v11M9 20v-5h6v5"/></svg>
+                    </span>
+                    <div class="preview-item__copy">
+                      <h3>Websites &amp; storefronts</h3>
+                      <p>A credible web presence connected to your catalog and order flow.</p>
+                    </div>
+                    <a class="mini-link" href="#services" data-topic="Website or storefront">Scope this <span aria-hidden="true">→</span></a>
+                  </div>
+                  <div class="tag-list">
+                    <span class="tag">Corporate sites</span>
+                    <span class="tag">E-commerce</span>
+                    <span class="tag">Catalog sync</span>
+                  </div>
+                </div>
+
+                <div class="preview-item">
+                  <div class="preview-item__head">
+                    <span class="monogram monogram--cyan" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 9 4 12l4 3M16 9l4 3-4 3M14 5l-4 14"/></svg>
+                    </span>
+                    <div class="preview-item__copy">
+                      <h3>Web apps &amp; portals</h3>
+                      <p>Focused tools for customers and staff to book, buy, submit, and track.</p>
+                    </div>
+                    <a class="mini-link" href="#services" data-topic="Web application or portal">Scope this <span aria-hidden="true">→</span></a>
+                  </div>
+                  <div class="tag-list">
+                    <span class="tag">Portals</span>
+                    <span class="tag">Dashboards</span>
+                    <span class="tag">Role-based access</span>
+                  </div>
+                </div>
+
+                <div class="preview-item">
+                  <div class="preview-item__head">
+                    <span class="monogram monogram--emerald" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10H7zM4 12h3M17 12h3M12 4v3M12 17v3"/></svg>
+                    </span>
+                    <div class="preview-item__copy">
+                      <h3>Workflow automation</h3>
+                      <p>Connect orders, invoices, messages, and internal tools without manual handoffs.</p>
+                    </div>
+                    <a class="mini-link" href="#automation" data-topic="Workflow automation">Map a workflow <span aria-hidden="true">→</span></a>
+                  </div>
+                  <div class="tag-list">
+                    <span class="tag">APIs</span>
+                    <span class="tag">Webhooks</span>
+                    <span class="tag">Routing</span>
+                  </div>
+                </div>
+
+                <div class="preview-note">
+                  <span>Have a system in mind?</span>
+                  <button class="preview-note__link" type="button" data-topic="Custom software project">Start with a brief <span aria-hidden="true">→</span></button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

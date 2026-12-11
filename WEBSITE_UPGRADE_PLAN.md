@@ -173,19 +173,24 @@ Each wave is implemented, verified, and committed separately. No blind full rewr
 - [x] Audit repository and reference
 - [x] Create plan
 - [x] Initialise git repository
-- [ ] Design tokens (colour, type, spacing, radius, shadow, focus ring, container, dark/light)
-- [ ] Base reset, typography, buttons, badges, links, focus-visible
-- [ ] Theme boot script and theme toggle persistence
-- [ ] Self-hosted fonts / fallback
-- [ ] Favicon + app icon
-- [ ] Verify no console errors, theme persistence, contrast spot checks
+- [x] Design tokens (colour, type, spacing, radius, shadow, focus ring, container, dark/light)
+- [x] Base reset, typography, buttons, badges, links, focus-visible
+- [x] Theme boot script and theme toggle persistence
+- [x] Self-hosted fonts / fallback
+- [x] Favicon + app icon
+- [x] Verify no console errors, theme persistence, contrast spot checks
+  - Fixture verified at 1280 and 320: no overflow, fonts loaded, light/dark persisted across reload.
+  - Only console request was the fixture's missing `favicon.ico`; final page links a local favicon.
 
 ### Wave 2 — Header, navigation, hero
-- [ ] Sticky header, desktop nav, mobile drawer (Escape/outside/link/resize/focus return)
-- [ ] Primary CTA, skip link, active nav
-- [ ] Hero copy, dual-track pillars, accessible ecosystem tabs
-- [ ] Responsive hero at 320–1440
-- [ ] Verify keyboard tab pattern and no overflow
+- [x] Sticky header, desktop nav, mobile drawer (Escape/outside/link/resize/focus return)
+- [x] Primary CTA, skip link, active nav
+- [x] Hero copy, dual-track pillars, accessible ecosystem tabs
+- [x] Responsive hero at 320–1440
+- [x] Verify keyboard tab pattern and no overflow
+  - Playwright: no console/page errors; menu Escape closed with focus returned to toggle;
+    ArrowLeft changed tab selection/focus; no horizontal overflow at 320/360/390/430/768/1024/1280/1440.
+  - Scrollspy waits for later sections; active-section state wired via IntersectionObserver.
 
 ### Wave 3 — SaaS product suite
 - [ ] Product filters with `aria-pressed` and live announcement
