@@ -82,6 +82,7 @@ assets/brand/                  Favicon and app icons
 site.webmanifest               Install manifest (shared by both languages)
 scripts/check-site.mjs         Static verification (npm run check)
 AGENTS.md                      Agent entrypoint: rules, recipes, verification
+docs/BUSINESS_CONTEXT.md       Positioning, products, services, buying model, claims
 docs/ARCHITECTURE.md           Runtime, routing, CSS/JS architecture, a11y
 docs/CODE_MAP.md               Compact section, selector, symbol and data lookup
 WEBSITE_UPGRADE_PLAN.md        Audit, plan, wave log, verification notes
@@ -90,7 +91,9 @@ WEBSITE_UPGRADE_PLAN.md        Audit, plan, wave log, verification notes
 ## Documentation for agents
 
 Start with [`AGENTS.md`](AGENTS.md): it lists the source-of-truth files,
-non-negotiables, change recipes, and the verification gate. [`docs/CODE_MAP.md`](docs/CODE_MAP.md)
+non-negotiables, change recipes, and the verification gate. [`docs/BUSINESS_CONTEXT.md`](docs/BUSINESS_CONTEXT.md)
+explains the company, target segments, product portfolio, service lines, buying
+model, tone, and which claims are verified. [`docs/CODE_MAP.md`](docs/CODE_MAP.md)
 maps sections, CSS selectors, JavaScript symbols, and shared values to current
 line landmarks so an agent can open only the relevant region. [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)
 covers the runtime model, language routing, responsive system, accessibility,

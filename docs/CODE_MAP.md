@@ -4,7 +4,8 @@ Lookup index for agents. Use this before reading whole files: find the row,
 then open only that region. Line numbers are landmarks, not a contract; if a
 line drifts, search the ID, selector, or function name shown beside it.
 
-Read order: [`AGENTS.md`](../AGENTS.md) → this file → [`ARCHITECTURE.md`](ARCHITECTURE.md)
+Read order: [`AGENTS.md`](../AGENTS.md) → [`BUSINESS_CONTEXT.md`](BUSINESS_CONTEXT.md)
+for business facts and claims → this file for code lookup → [`ARCHITECTURE.md`](ARCHITECTURE.md)
 only for cross-cutting changes.
 
 ## Files
@@ -16,10 +17,11 @@ only for cross-cutting changes.
 | `assets/css/styles.css` | 3,966 | Tokens, themes, layout, all components |
 | `assets/js/main.js` | 1,144 | One IIFE, all progressive enhancement |
 | `scripts/check-site.mjs` | 640 | Dependency-free static gate |
-| `AGENTS.md` | 114 | Agent rules and recipes |
+| `AGENTS.md` | 117 | Agent rules and recipes |
+| `docs/BUSINESS_CONTEXT.md` | 242 | Positioning, offers, customers, claims |
 | `docs/ARCHITECTURE.md` | 274 | Runtime, routing, a11y, deployment |
-| `docs/CODE_MAP.md` | 211 | This lookup index |
-| `README.md` | 150 | Human overview and owner inputs |
+| `docs/CODE_MAP.md` | 214 | This lookup index |
+| `README.md` | 153 | Human overview and owner inputs |
 
 ## Page sections
 
@@ -207,5 +209,6 @@ on a line number. If you move a mapped block, update only the affected rows.
 ## Maintenance
 
 Update this file when you add/remove a section, product key, filter value,
-simulator flow, form field, storage key, CSS wave, or check group. Keep
-`AGENTS.md` short; put detail here, not there.
+simulator flow, form field, storage key, CSS wave, or check group. Update
+`BUSINESS_CONTEXT.md` when the offer, audience, buying model, or claim policy
+changes. Keep `AGENTS.md` short; put detail here, not there.

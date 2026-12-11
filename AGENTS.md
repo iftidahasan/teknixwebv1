@@ -3,7 +3,8 @@
 TekNix InfoSys Ltd. marketing site. Static HTML, CSS, and JavaScript; English
 and Bangla; no framework, package install, build step, or runtime CDN.
 
-**Read order:** this file → `docs/CODE_MAP.md` for a symbol/line lookup →
+**Read order:** this file → `docs/BUSINESS_CONTEXT.md` for who the business
+serves and what it may claim → `docs/CODE_MAP.md` for a symbol/line lookup →
 `docs/ARCHITECTURE.md` only for cross-cutting changes. `WEBSITE_UPGRADE_PLAN.md`
 is project history, not the current source of truth.
 
@@ -28,7 +29,8 @@ task needs real-browser evidence; `npm run check` is the required gate.
 | `scripts/check-site.mjs` | Dependency-free static verification | Extend checks when contracts change |
 | `site.webmanifest` | Shared install manifest | Keep icon files in sync |
 | `README.md` | Human overview and owner inputs | Keep public-facing facts accurate |
-| `docs/` | Architecture and agent lookup docs | Update when structure or symbols move |
+| `docs/BUSINESS_CONTEXT.md` | Positioning, products, services, buying model, claims | Keep evidence-based; mark unverified facts |
+| `docs/` | Architecture, business context, and code lookup | Update when facts, structure, or symbols move |
 
 ## Non-negotiables
 
@@ -110,5 +112,6 @@ For browser work, check at least 320, 390, 768, 1024, 1280, and 1440px; light
 and dark themes; English and Bangla; keyboard-only; reduced motion; JavaScript
 disabled. Do not claim WCAG conformance from automated checks alone.
 
-Deep references: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) ·
+Deep references: [`docs/BUSINESS_CONTEXT.md`](docs/BUSINESS_CONTEXT.md) ·
+[`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) ·
 [`docs/CODE_MAP.md`](docs/CODE_MAP.md)
