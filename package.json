@@ -1,0 +1,10 @@
+{
+  "name": "teknix-infosys-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "TekNix InfoSys Ltd. company website — static, dependency-free implementation.",
+  "scripts": {
+    "serve": "python3 -m http.server 4173",
+    "check": "node scripts/check-site.mjs"
+  }
+}
