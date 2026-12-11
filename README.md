@@ -4,6 +4,13 @@ A static, dependency-free company website for **TekNix InfoSys Ltd.** It present
 the TexRP, RenTEX, and StoreConnect products, custom engineering services,
 automation capabilities, and a contact path for project inquiries.
 
+The site ships in **English** (`index.html`) and **Bangla** (`bn/index.html`) as
+fully baked static pages, each with its own `lang` attribute, title, description,
+and Open Graph/Twitter metadata. Bangla is the default for visitors detected in
+Bangladesh; English is the default elsewhere. Canonical and `hreflang` links are
+intentionally withheld until a production domain is confirmed, because those
+values must be absolute URLs.
+
 There is no framework, package install, build step, or runtime CDN. The site is
 plain HTML, CSS, JavaScript, self-hosted WOFF2 fonts, and local brand assets.
 
@@ -15,7 +22,30 @@ npm run serve
 ```
 
 Any static file server works. Serve the repository root so `index.html`,
-`assets/`, and the manifest keep their relative paths.
+`bn/index.html`, `assets/`, and the manifest keep their relative paths.
+
+## Languages and routing
+
+- The header language control sits beside the dark/light toggle: **BN** on the
+  English page, **EN** on the Bangla page.
+- A language choice is stored in `localStorage` under `teknix-lang` and wins on
+  later visits. The theme preference is unchanged and stored under
+  `teknix-theme`.
+- A first visit to `/` with no stored choice redirects to `/bn/` when the
+  browser locale is `bn-BD` or the timezone is `Asia/Dhaka`; all other visitors
+  stay on the English page.
+- `?lang=bn` on the root and `?lang=en` on the Bangla page force the requested
+  language. The Bangla page never auto-redirects by itself.
+- Back/forward navigation skips automatic detection when the page is restored
+  from the bfcache, so history navigation is not hijacked.
+- Both pages work without JavaScript: links, anchors, and the `mailto:` form
+  stay usable, and the language switch is a plain link.
+- Product names, anchor IDs, `data-topic` values, and form `option` values stay
+  in English on both pages so routing and validation remain language-neutral.
+  Only visible copy is translated.
+- The install manifest is shared and launches from the site root. Its own
+  metadata is English; after launch, the stored language preference or detection
+  chooses the page.
 
 ## Checks
 
@@ -26,23 +56,30 @@ npm run check
 `scripts/check-site.mjs` verifies metadata, landmarks, heading order, unique IDs,
 in-page anchors, ARIA references, local asset and font paths, the web manifest and
 icon dimensions, form labels, contact-form honesty, banned unverified claims,
-JavaScript syntax, CSS brace balance, and asset sizes. It exits non-zero on a
-failure and prints owner-input notes separately.
+JavaScript syntax, CSS brace balance, and asset sizes. It also checks bilingual
+parity: both documents, `lang` attributes, localized title/description/OG/Twitter
+metadata, absence or absolute validity of canonical/hreflang URLs, shared IDs,
+language-neutral topic and option values, matching local asset paths under `bn/`,
+Bangla form honesty, translated interface copy, and language persistence. It
+exits non-zero on a failure and prints owner-input notes separately.
 
 Browser checks were run separately with Playwright + axe-core against the static
-server at eight viewport widths, in light and dark themes, with keyboard-only
-navigation, reduced-motion emulation, and JavaScript disabled. Automated checks
-support accessibility work but do not certify WCAG conformance.
+server at eight viewport widths, in light and dark themes, in both languages, with
+keyboard-only navigation, reduced-motion emulation, and JavaScript disabled.
+Automated checks support accessibility work but do not certify WCAG conformance.
 
 ## Structure
 
 ```text
-index.html                     Single-page site and inline SVG artwork
+index.html                     English single-page site and inline SVG artwork
+bn/index.html                  Bangla translation of the same page
 assets/css/styles.css          Design tokens, themes, layout, components
-assets/js/main.js              Navigation, tabs, filters, modal, simulator, form
-assets/fonts/                  Self-hosted WOFF2 subsets
+assets/js/main.js              Bilingual UI strings, navigation, tabs, filters,
+                               modal, simulator, form
+assets/fonts/                  Self-hosted WOFF2 subsets (Latin + Bengali)
 assets/fonts/licenses/         SIL Open Font License texts
-assets/brand/                  Favicon, app icons, web manifest
+assets/brand/                  Favicon and app icons
+site.webmanifest               Install manifest (shared by both languages)
 scripts/check-site.mjs         Static verification (npm run check)
 WEBSITE_UPGRADE_PLAN.md        Audit, plan, wave log, verification notes
 ```
@@ -73,14 +110,18 @@ is integrated and tested.
   product dialog, Escape handling for the dialog and mobile menu, keyboard tab
   semantics, and labelled form controls.
 - The interface keeps the TekNix wordmark, indigo/cyan palette, product names,
-  and primary information architecture.
+  and primary information architecture in both languages.
+- The Bangla page sets `lang="bn"` and uses self-hosted Noto Sans Bengali for
+  Bangla text while Latin product names, code, and the email address keep the
+  Latin font stack. Bangla numerals are used in counters, filters, and status
+  messages.
 
 ## Owner inputs before launch
 
 | Item | Current state | Needed |
 | --- | --- | --- |
 | Contact email / location | `hello@teknixinfosys.com`, “Dhaka, Bangladesh” | Confirm both are current and public |
-| Canonical URL / `og:url` | Omitted | Production domain |
+| Canonical URL / `hreflang` | Omitted; relative URLs would be invalid | Production domain for absolute canonical and `hreflang` links |
 | Social image / `og:image` | Omitted | Approved 1200×630 image |
 | Product status and URLs | Descriptions only; links return to this page | Confirm live status, public URLs, or keep them as non-links |
 | Inquiry delivery | `mailto:` draft only | Optional real endpoint + privacy wording |
@@ -90,5 +131,7 @@ is integrated and tested.
 
 ## Fonts
 
-Inter, Plus Jakarta Sans, and JetBrains Mono are self-hosted under the SIL Open
-Font License 1.1. License texts are in `assets/fonts/licenses/`.
+Inter, Plus Jakarta Sans, JetBrains Mono, and Noto Sans Bengali are self-hosted
+under the SIL Open Font License 1.1. License texts are in
+`assets/fonts/licenses/`. The Bengali subset adds about 105 KiB and is only
+requested by the Bangla page's font stack.

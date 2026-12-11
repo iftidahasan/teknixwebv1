@@ -1,6 +1,6 @@
 # TekNix InfoSys Website Upgrade — Audit, Plan & TODO
 
-Status: **Planning complete — implementation started**
+Status: **Complete — bilingual upgrade shipped, owner inputs pending**
 Date: 2026-12-11
 Source brief: `/tmp/9remote-uploads/1796984531135_TekNix_InfoSys_Ltd__Website_Upgrade_Master_Brief.html`
 
@@ -297,11 +297,59 @@ Each wave is implemented, verified, and committed separately. No blind full rewr
   - Added `README.md`, font OFL license files, and `scripts/check-site.mjs`; no runtime
     dependency was added to the site.
 
+### Wave 10 — Bilingual English/Bangla
+- [x] Static Bangla page at `bn/index.html` with `lang="bn"`, localized title, description,
+      Open Graph/Twitter metadata, and `og:locale=bn_BD` (`en_US` alternate on both pages).
+- [x] Language control beside the theme toggle: **BN** on English, **EN** on Bangla, with a
+      plain-link fallback that works without JavaScript.
+- [x] Language persistence in `teknix-lang`; explicit `?lang=bn` / `?lang=en`; Bangladesh
+      detection via `Asia/Dhaka` or `bn-BD`; bfcache-aware back/forward handling.
+- [x] Bilingual runtime UI: product catalogue, automation flows, filter statuses, product
+      modal, simulator, selected-topic badge, validation, draft preview/mailto, copy toasts,
+      and Bangla numerals.
+- [x] Self-hosted Noto Sans Bengali under the OFL, scoped to `html[lang="bn"]`; Latin faces
+      still render product names, code, and email addresses. No runtime CDN.
+- [x] Shared IDs, anchors, `data-topic` values, and form option values stay language-neutral,
+      so routing, validation, and tests behave identically on both pages.
+- [x] Canonical/`hreflang` tags are deliberately omitted: Lighthouse requires absolute URLs,
+      and no production domain has been confirmed. Relative values would be invalid; the
+      owner-input note covers adding them at launch.
+- [x] Static checks extended for bilingual parity, Bangla asset paths, localized metadata,
+      translated form honesty, UI string samples, and font scoping.
+- [x] `README.md` and this plan document the language architecture, fallbacks, and limits.
+
+Verification (2026-12-11):
+- `npm run check`: **PASS — 82 checks, 0 failures, 5 owner-input warnings**.
+- Bilingual Playwright suite: **74/74** checks. Covered English and Bangla routing, explicit
+  `?lang`, stored-preference precedence, language switching, localized theme/menu labels,
+  product modal, filters, simulator, topic preselection, form validation, mailto draft,
+  clipboard toast, Bangla numerals, console cleanliness, and 8 viewport widths (320–1440)
+  with no horizontal overflow.
+- No-JS suite: **14/14** — both pages render with CSS, keep the `mailto:` fallback, hide the
+  JS-only menu toggle, and the language link navigates normally.
+- axe-core: **0 violations in 8 states** (English/Bangla × desktop light, desktop dark,
+  mobile light, modal open).
+- Network: English 7 requests, Bangla 8 (Bengali font only on the Bangla page); 0 external,
+  0 failed, 0 4xx, 0 console errors.
+- Lighthouse 12.8.2 (local static server, uncompressed):
+  English mobile **95 / 100 / 100 / 100**, desktop **100 / 100 / 100 / 100**.
+  Bangla mobile **88–89 / 100 / 100 / 100**, desktop **99 / 100 / 100 / 100**.
+  Bangla mobile LCP 3.2–3.3 s under simulated slow 4G; this is the cost of the 107 KiB
+  Bengali font. Runs vary under CPU throttling (one outlier measured 74); production
+  compression and HTTP/2 should reduce the transfer delay. Subsetting further was rejected
+  because visitors can type arbitrary Bangla text into the form, which must not lose glyphs.
+- Visual review: Bangla hero, products, services, automation, work, contact, footer, modal,
+  mobile, light, and dark states.
+
 ## 7. Test strategy
 
 Structural / static:
 - `npm run check` — required meta, exactly one h1, unique IDs, anchor targets, local asset references,
   no inline event handlers, no `target="_blank"` without `rel`, required form labels, image alt check.
+- Bilingual parity — both documents exist with the right `lang`, localized title/description/OG/Twitter
+  metadata, canonical/hreflang tags that are absent or absolute, shared IDs, identical topic/option
+  values, resolvable `bn/` asset paths, Bangla form honesty, translated UI samples, and language
+  persistence.
 
 Browser (Playwright, run from `/tmp/opencode`, not shipped):
 - Viewports: 320×800, 360×800, 390×844, 430×932, 768×1024, 1024×768, 1280×800, 1440×900.
@@ -369,11 +417,16 @@ node /tmp/opencode/verify/wave8-interactions.mjs
 node /tmp/opencode/verify/wave8-axe.mjs
 node /tmp/opencode/verify/wave8-final.mjs
 node /tmp/opencode/verify/network-audit.mjs
+node /tmp/opencode/verify/bilingual-test.mjs   # routing, persistence, both languages
+node /tmp/opencode/verify/bilingual-nojs.mjs   # no-JS fallback in both languages
+node /tmp/opencode/verify/bilingual-axe.mjs    # 8 light/dark/mobile/modal states
 CHROME_PATH=/usr/bin/chromium npx lighthouse http://127.0.0.1:4173/ --output=json
 CHROME_PATH=/usr/bin/chromium npx lighthouse http://127.0.0.1:4173/ --preset=desktop --output=json
+CHROME_PATH=/usr/bin/chromium npx lighthouse http://127.0.0.1:4173/bn/ --output=json
+CHROME_PATH=/usr/bin/chromium npx lighthouse http://127.0.0.1:4173/bn/ --preset=desktop --output=json
 ```
 
-Results are recorded in the Wave 8 and Wave 9 checklists above. The site ships as
+Results are recorded in the Wave 8, Wave 9, and Wave 10 checklists above. The site ships as
 plain static files; the only required deployment step is serving the repository root
 over HTTPS (HTTPS is required for the clipboard API where supported, with a manual
 fallback otherwise).
@@ -381,7 +434,9 @@ fallback otherwise).
 ### Owner inputs still required
 
 - Confirm `hello@teknixinfosys.com` and “Dhaka, Bangladesh” are current public details.
-- Supply the production domain (for canonical/`og:url`) and an approved 1200×630 social image.
+- Supply the production domain for absolute canonical/`hreflang` and `og:url` values, plus an
+  approved 1200×630 social image. Relative canonical/hreflang would be invalid, so they are
+  omitted until then.
 - Confirm TexRP, RenTEX, and StoreConnect public status/URLs; links currently route to the
   on-page contact section instead of invented product domains.
 - Optional: a real inquiry endpoint and the privacy wording that goes with it. Until then the
@@ -389,6 +444,8 @@ fallback otherwise).
 - Approve any client names, screenshots, testimonials, metrics, or legal/company details before
   they are added; none are currently published.
 - Provide a verified WhatsApp number if that channel should return.
+- Have a Bangla speaker review tone and terminology; the translation follows the English
+  meaning and uses common SaaS/technical loanwords where appropriate.
 
 ### Known limitations
 
@@ -396,6 +453,10 @@ fallback otherwise).
   visitors without one.
 - Automated axe/Lighthouse checks cannot certify WCAG conformance; a manual assistive-technology
   review is still recommended.
-- Lighthouse mobile performance measured 94–96 rather than 100 under its simulated slow-4G profile;
-  the remaining cost is mainly blocking JavaScript and font delivery on a single-page site.
+- Language auto-detection uses the `Asia/Dhaka` timezone or a `bn-BD` browser locale. A Bangla
+  speaker outside Bangladesh sees English until they use the language switch; an explicit choice
+  is then remembered.
+- Lighthouse mobile performance measured 95 for English and 88–89 for Bangla under the simulated
+  slow-4G profile; the remaining cost is mainly the render-blocking stylesheet and the 107 KiB
+  Bengali font. Desktop measured 100 and 99.
 - No analytics, cookie banner, CMS, or backend is included because none was requested or supplied.

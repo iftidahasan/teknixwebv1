@@ -13,18 +13,79 @@
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="TekNix InfoSys Ltd. — SaaS Products &amp; Custom Software">
   <meta name="twitter:description" content="SaaS products and custom software built around your operations. Meet TexRP, RenTEX, and StoreConnect, or scope a custom build with TekNix InfoSys Ltd.">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="bn_BD">
+  <!-- Canonical and hreflang links require absolute production URLs; add them
+       once the owner confirms the domain. Relative values are invalid. -->
   <link rel="icon" type="image/svg+xml" href="assets/brand/favicon.svg">
   <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
-  <link rel="manifest" href="assets/brand/site.webmanifest">
+  <link rel="manifest" href="site.webmanifest">
   <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/styles.css">
   <script>
     (function () {
+      var forced = null;
       try {
-        var saved = localStorage.getItem('teknix-theme');
-        var theme = saved === 'light' || saved === 'dark'
-          ? saved
+        forced = new URLSearchParams(window.location.search).get('lang');
+      } catch (error) {
+        forced = null;
+      }
+
+      if (forced === 'en' || forced === 'bn') {
+        try {
+          localStorage.setItem('teknix-lang', forced);
+        } catch (error) {
+          /* Storage may be unavailable; the query parameter still decides. */
+        }
+        try {
+          var clean = new URL(window.location.href);
+          clean.searchParams.delete('lang');
+          window.history.replaceState(null, '', clean.pathname + clean.search + clean.hash);
+        } catch (error) {
+          /* Keep the query string if history cannot be updated. */
+        }
+      }
+
+      try {
+        var savedLang = localStorage.getItem('teknix-lang');
+        var isRoot = /\/$/.test(window.location.pathname) || /\/index\.html$/.test(window.location.pathname);
+
+        if (isRoot && forced !== 'en') {
+          var cameBack = false;
+          try {
+            var navigation = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+            cameBack = Boolean(navigation && navigation.type === 'back_forward');
+          } catch (error) {
+            cameBack = false;
+          }
+
+          if (!cameBack) {
+            var zone = '';
+            try {
+              zone = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+            } catch (error) {
+              zone = '';
+            }
+            var languages = navigator.languages || [navigator.language || ''];
+            var inBangladesh = zone === 'Asia/Dhaka' || languages.some(function (language) {
+              return /^bn-BD\b/i.test(language);
+            });
+
+            if (savedLang === 'bn' || (!savedLang && inBangladesh)) {
+              window.location.replace('bn/');
+              return;
+            }
+          }
+        }
+      } catch (error) {
+        /* Never block rendering if language detection fails. */
+      }
+
+      try {
+        var savedTheme = localStorage.getItem('teknix-theme');
+        var theme = savedTheme === 'light' || savedTheme === 'dark'
+          ? savedTheme
           : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
         document.documentElement.dataset.theme = theme;
       } catch (error) {
@@ -73,6 +134,8 @@
         </nav>
 
         <div class="header__actions">
+          <a class="lang-toggle" href="bn/" hreflang="bn-BD" data-lang-switch="bn" aria-label="BN — switch to Bangla" title="Switch to Bangla">BN</a>
+
           <button class="icon-btn theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">
             <svg class="theme-icon theme-icon--moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M20.6 14.2A8.5 8.5 0 0 1 9.8 3.4 8.8 8.8 0 1 0 20.6 14.2Z"/>

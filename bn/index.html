@@ -1,0 +1,1269 @@
+<!doctype html>
+<html lang="bn" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TekNix InfoSys Ltd. — SaaS পণ্য ও কাস্টম সফটওয়্যার</title>
+  <meta name="description" content="TekNix InfoSys Ltd. TexRP, RenTEX ও StoreConnect তৈরি করে এবং কাস্টম ওয়েবসাইট, ওয়েব অ্যাপ্লিকেশন, ইন্টারনাল সিস্টেম ও ওয়ার্কফ্লো অটোমেশন ইঞ্জিনিয়ার করে।">
+  <meta name="theme-color" content="#f6f7fb" id="theme-color">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="TekNix InfoSys Ltd.">
+  <meta property="og:title" content="TekNix InfoSys Ltd. — SaaS পণ্য ও কাস্টম সফটওয়্যার">
+  <meta property="og:description" content="আপনার অপারেশনের কথা ভেবে তৈরি SaaS পণ্য ও কাস্টম সফটওয়্যার। TexRP, RenTEX ও StoreConnect দেখুন, অথবা TekNix InfoSys Ltd.-এর সঙ্গে কাস্টম বিল্ডের স্কোপ নির্ধারণ করুন।">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="TekNix InfoSys Ltd. — SaaS পণ্য ও কাস্টম সফটওয়্যার">
+  <meta name="twitter:description" content="আপনার অপারেশনের কথা ভেবে তৈরি SaaS পণ্য ও কাস্টম সফটওয়্যার। TexRP, RenTEX ও StoreConnect দেখুন, অথবা TekNix InfoSys Ltd.-এর সঙ্গে কাস্টম বিল্ডের স্কোপ নির্ধারণ করুন।">
+  <meta property="og:locale" content="bn_BD">
+  <meta property="og:locale:alternate" content="en_US">
+  <!-- Canonical and hreflang links require absolute production URLs; add them
+       once the owner confirms the domain. Relative values are invalid. -->
+  <link rel="icon" type="image/svg+xml" href="../assets/brand/favicon.svg">
+  <link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png">
+  <link rel="manifest" href="../site.webmanifest">
+  <link rel="preload" href="../assets/fonts/noto-sans-bengali-bengali.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <script>
+    (function () {
+      var forced = null;
+      try {
+        forced = new URLSearchParams(window.location.search).get('lang');
+      } catch (error) {
+        forced = null;
+      }
+
+      try {
+        localStorage.setItem('teknix-lang', forced === 'en' ? 'en' : 'bn');
+      } catch (error) {
+        /* Storage may be unavailable; the page still renders. */
+      }
+
+      if (forced === 'en' || forced === 'bn') {
+        try {
+          var clean = new URL(window.location.href);
+          clean.searchParams.delete('lang');
+          window.history.replaceState(null, '', clean.pathname + clean.search + clean.hash);
+        } catch (error) {
+          /* Keep the query string if history cannot be updated. */
+        }
+      }
+
+      if (forced === 'en') {
+        window.location.replace('../');
+        return;
+      }
+
+      try {
+        var savedTheme = localStorage.getItem('teknix-theme');
+        var theme = savedTheme === 'light' || savedTheme === 'dark'
+          ? savedTheme
+          : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.dataset.theme = theme;
+      } catch (error) {
+        document.documentElement.dataset.theme = 'light';
+      }
+    })();
+  </script>
+  <script src="../assets/js/main.js" defer></script>
+  <noscript>
+    <style>
+      @media (max-width: 919px) {
+        .menu-toggle { display: none !important; }
+        .mobile-menu { display: block !important; max-height: none; }
+      }
+      .theme-toggle { display: none !important; }
+    </style>
+  </noscript>
+</head>
+<body>
+  <a class="skip-link" href="#main">মূল কন্টেন্টে যান</a>
+
+  <div id="page">
+    <header class="site-header" id="top">
+      <div class="container header__inner">
+        <a class="brand" href="#top" aria-label="TekNix InfoSys Ltd. · SaaS ও ইঞ্জিনিয়ারিং — উপরে ফিরুন">
+          <span class="brand__mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 6h16"/>
+              <path d="M12 6v13"/>
+              <path d="M7 11l5 5 5-5" opacity=".72"/>
+              <circle cx="12" cy="19" r="1.35" fill="currentColor" stroke="none"/>
+            </svg>
+          </span>
+          <span class="brand__copy">
+            <span class="brand__name">TekNix <span>InfoSys</span></span>
+            <span class="brand__tagline">Ltd. · SaaS ও ইঞ্জিনিয়ারিং</span>
+          </span>
+        </a>
+
+        <nav class="desktop-nav" aria-label="প্রধান">
+          <a class="nav-link" href="#products">পণ্য</a>
+          <a class="nav-link" href="#services">কাস্টম ডেভেলপমেন্ট</a>
+          <a class="nav-link" href="#automation">অটোমেশন</a>
+          <a class="nav-link" href="#work">কাজ</a>
+          <a class="nav-link" href="#contact">যোগাযোগ</a>
+        </nav>
+
+        <div class="header__actions">
+          <a class="lang-toggle" href="../" hreflang="en" data-lang-switch="en" aria-label="EN — ইংরেজিতে যান" title="ইংরেজিতে যান">EN</a>
+
+          <button class="icon-btn theme-toggle" id="theme-toggle" type="button" aria-label="ডার্ক থিমে যান" aria-pressed="false">
+            <svg class="theme-icon theme-icon--moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20.6 14.2A8.5 8.5 0 0 1 9.8 3.4 8.8 8.8 0 1 0 20.6 14.2Z"/>
+            </svg>
+            <svg class="theme-icon theme-icon--sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+            </svg>
+          </button>
+
+          <a href="#contact" class="btn btn--primary btn--sm header__cta" data-topic="Custom software project">
+            প্রজেক্ট শুরু করুন
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6"/>
+            </svg>
+          </a>
+
+          <button class="icon-btn menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="নেভিগেশন মেনু খুলুন">
+            <svg class="menu-icon menu-icon--open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+              <path d="M4 7h16M4 12h16M4 17h16"/>
+            </svg>
+            <svg class="menu-icon menu-icon--close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+              <path d="M6 6l12 12M18 6 6 18"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="mobile-menu" id="mobile-menu" hidden>
+        <nav class="container mobile-nav" aria-label="মোবাইল প্রধান">
+          <a class="mobile-nav__link" href="#products">পণ্য <span>SaaS স্যুট</span></a>
+          <a class="mobile-nav__link" href="#services">কাস্টম ডেভেলপমেন্ট <span>ওয়েব, অ্যাপ ও সিস্টেম</span></a>
+          <a class="mobile-nav__link" href="#automation">অটোমেশন <span>API ও ওয়ার্কফ্লো</span></a>
+          <a class="mobile-nav__link" href="#work">কাজ <span>পণ্য ও প্যাটার্ন</span></a>
+          <a class="mobile-nav__link" href="#contact">যোগাযোগ <span>কথা শুরু করুন</span></a>
+          <a href="#contact" class="btn btn--primary btn--block mobile-nav__cta" data-topic="Custom software project">
+            প্রজেক্ট শুরু করুন
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6"/>
+            </svg>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero__ambient" aria-hidden="true"></div>
+        <div class="container hero__inner">
+          <div class="hero__copy">
+            <p class="badge hero__badge"><span class="status-dot" aria-hidden="true"></span> TekNix InfoSys Ltd. · প্রোডাক্ট ও ইঞ্জিনিয়ারিং প্যারেন্ট</p>
+            <h1 class="hero__title" id="hero-title">SaaS পণ্য ও কাস্টম সফটওয়্যার <span>আপনার অপারেশনের কথা ভেবে তৈরি।</span></h1>
+            <p class="hero__lead">
+              TekNix InfoSys Ltd. হলো <strong>TexRP</strong> ও <strong>RenTEX</strong>-এর নির্মাতা — এবং ওয়েব অ্যাপ্লিকেশন,
+              স্টোরফ্রন্ট, ইন্টারনাল সিস্টেম ও ওয়ার্কফ্লো অটোমেশনের জন্য একটি হ্যান্ডস-অন
+              ইঞ্জিনিয়ারিং পার্টনার।
+            </p>
+            <div class="hero__actions">
+              <a href="#contact" class="btn btn--primary btn--lg" data-topic="Custom software project">
+                প্রজেক্ট শুরু করুন
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14M13 6l6 6-6 6"/>
+                </svg>
+              </a>
+              <a class="btn btn--secondary btn--lg" href="#products">
+                পণ্য দেখুন
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 5v14M6 13l6 6 6-6"/>
+                </svg>
+              </a>
+            </div>
+
+            <dl class="hero__pillars">
+              <div>
+                <dt>SaaS স্যুট</dt>
+                <dd>TexRP · RenTEX · StoreConnect</dd>
+              </div>
+              <div>
+                <dt>কাস্টম ইঞ্জিনিয়ারিং</dt>
+                <dd>ওয়েবসাইট, অ্যাপ ও পোর্টাল</dd>
+              </div>
+              <div>
+                <dt>অটোমেশন</dt>
+                <dd>API ও অপারেশনাল ওয়ার্কফ্লো</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="hero__preview">
+            <div class="preview-card" role="group" aria-labelledby="preview-title">
+              <div class="preview-card__bar">
+                <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="preview-card__path mono">teknix.ecosystem</span>
+                <span class="badge badge--accent preview-card__status">ইন্টারঅ্যাকটিভ</span>
+              </div>
+
+              <h2 class="visually-hidden" id="preview-title">TekNix সক্ষমতার প্রিভিউ</h2>
+
+              <div class="preview-tabs" role="tablist" aria-label="TekNix সক্ষমতার প্রিভিউ" id="preview-tabs">
+                <button class="preview-tab" id="hero-tab-saas" type="button" role="tab" aria-selected="true" aria-controls="hero-panel-saas" tabindex="0">
+                  SaaS পণ্য
+                </button>
+                <button class="preview-tab" id="hero-tab-custom" type="button" role="tab" aria-selected="false" aria-controls="hero-panel-custom" tabindex="-1">
+                  কাস্টম ও অটোমেশন
+                </button>
+              </div>
+
+              <div class="preview-panel" id="hero-panel-saas" role="tabpanel" aria-labelledby="hero-tab-saas" tabindex="0">
+                <div class="preview-item">
+                  <div class="preview-item__head">
+                    <span class="monogram monogram--brand" aria-hidden="true">TX</span>
+                    <div class="preview-item__copy">
+                      <h3>TexRP</h3>
+                      <p>রিটেইল ও বিজনেস অপারেশনস</p>
+                    </div>
+                    <a class="mini-link" href="#products" data-product-open="texrp">বিস্তারিত <span aria-hidden="true">→</span></a>
+                  </div>
+                  <div class="tag-list">
+                    <span class="tag">ইনভেন্টরি</span>
+                    <span class="tag">POS</span>
+                    <span class="tag">রিপোর্টিং</span>
+                  </div>
+                </div>
+
+                <div class="preview-item">
+                  <div class="preview-item__head">
+                    <span class="monogram monogram--cyan" aria-hidden="true">RX</span>
+                    <div class="preview-item__copy">
+                      <h3>RenTEX</h3>
+                      <p>রেন্টাল ও অ্যাসেট অপারেশনস</p>
+                    </div>
+                    <a class="mini-link" href="#products" data-product-open="rentex">বিস্তারিত <span aria-hidden="true">→</span></a>
+                  </div>
+                  <div class="tag-list">
+                    <span class="tag">বুকিং</span>
+                    <span class="tag">অ্যাসেট</span>
+                    <span class="tag">বিলিং</span>
+                  </div>
+                </div>
+
+                <div class="preview-item">
+                  <div class="preview-item__head">
+                    <span class="monogram monogram--slate" aria-hidden="true">SC</span>
+                    <div class="preview-item__copy">
+                      <h3>StoreConnect</h3>
+                      <p>স্টোরফ্রন্ট ও ক্যাটালগ সিঙ্ক</p>
+                    </div>
+                    <a class="mini-link" href="#products" data-product-open="storeconnect">বিস্তারিত <span aria-hidden="true">→</span></a>
+                  </div>
+                  <div class="tag-list">
+                    <span class="tag">ওয়েব স্টোরফ্রন্ট</span>
+                    <span class="tag">ক্যাটালগ</span>
+                    <span class="tag">অর্ডার</span>
+                  </div>
+                </div>
+
+                <div class="preview-note">
+                  <span>কোন পণ্যটি আপনার জন্য উপযুক্ত, নিশ্চিত নন?</span>
+                  <a href="#contact" class="preview-note__link" data-topic="Product fit discussion">আলোচনা করুন <span aria-hidden="true">→</span></a>
+                </div>
+              </div>
+
+              <div class="preview-panel" id="hero-panel-custom" role="tabpanel" aria-labelledby="hero-tab-custom" tabindex="0" hidden>
+                <div class="preview-item">
+                  <div class="preview-item__head">
+                    <span class="monogram monogram--brand" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20V9l6-4 6 4v11M9 20v-5h6v5"/></svg>
+                    </span>
+                    <div class="preview-item__copy">
+                      <h3>ওয়েবসাইট ও স্টোরফ্রন্ট</h3>
+                      <p>আপনার ক্যাটালগ ও অর্ডার ফ্লোর সঙ্গে যুক্ত একটি বিশ্বাসযোগ্য ওয়েব উপস্থিতি।</p>
+                    </div>
+                    <a class="mini-link" href="#services" data-topic="Website or storefront">স্কোপ করুন <span aria-hidden="true">→</span></a>
+                  </div>
+                  <div class="tag-list">
+                    <span class="tag">কর্পোরেট সাইট</span>
+                    <span class="tag">ই-কমার্স</span>
+                    <span class="tag">ক্যাটালগ সিঙ্ক</span>
+                  </div>
+                </div>
+
+                <div class="preview-item">
+                  <div class="preview-item__head">
+                    <span class="monogram monogram--cyan" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 9 4 12l4 3M16 9l4 3-4 3M14 5l-4 14"/></svg>
+                    </span>
+                    <div class="preview-item__copy">
+                      <h3>ওয়েব অ্যাপ ও পোর্টাল</h3>
+                      <p>গ্রাহক ও কর্মীদের বুকিং, কেনা, জমা দেওয়া ও ট্র্যাক করার জন্য ফোকাসড টুল।</p>
+                    </div>
+                    <a class="mini-link" href="#services" data-topic="Web application or portal">স্কোপ করুন <span aria-hidden="true">→</span></a>
+                  </div>
+                  <div class="tag-list">
+                    <span class="tag">পোর্টাল</span>
+                    <span class="tag">ড্যাশবোর্ড</span>
+                    <span class="tag">রোল-ভিত্তিক অ্যাক্সেস</span>
+                  </div>
+                </div>
+
+                <div class="preview-item">
+                  <div class="preview-item__head">
+                    <span class="monogram monogram--emerald" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10H7zM4 12h3M17 12h3M12 4v3M12 17v3"/></svg>
+                    </span>
+                    <div class="preview-item__copy">
+                      <h3>ওয়ার্কফ্লো অটোমেশন</h3>
+                      <p>ম্যানুয়াল হ্যান্ডঅফ ছাড়াই অর্ডার, ইনভয়েস, বার্তা ও ইন্টারনাল টুল সংযুক্ত করুন।</p>
+                    </div>
+                    <a class="mini-link" href="#automation" data-topic="Workflow automation">ওয়ার্কফ্লো ম্যাপ করুন <span aria-hidden="true">→</span></a>
+                  </div>
+                  <div class="tag-list">
+                    <span class="tag">API</span>
+                    <span class="tag">ওয়েবহুক</span>
+                    <span class="tag">রাউটিং</span>
+                  </div>
+                </div>
+
+                <div class="preview-note">
+                  <span>মনে কোনো সিস্টেম আছে?</span>
+                  <a href="#contact" class="preview-note__link" data-topic="Custom software project">সংক্ষিপ্ত ব্রিফ দিয়ে শুরু করুন <span aria-hidden="true">→</span></a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--muted approach" id="approach" aria-labelledby="approach-title">
+        <div class="container">
+          <div class="section-head section-head--wide">
+            <p class="eyebrow">আমরা যেভাবে তৈরি করি</p>
+            <h2 class="section-title" id="approach-title">স্পষ্ট স্কোপ। বুদ্ধিদীপ্ত আর্কিটেকচার। মানুষ ব্যবহার করতে পারে এমন সফটওয়্যার।</h2>
+            <p class="section-lead">
+              আমরা প্রোডাক্ট চিন্তা ও বাস্তব ইঞ্জিনিয়ারিং একসঙ্গে ব্যবহার করি, যাতে সিস্টেম কাজের সঙ্গে মানিয়ে যায়—নতুন প্রক্রিয়া চাপিয়ে না দেয়।
+            </p>
+          </div>
+
+          <div class="approach-grid">
+            <article class="principle">
+              <span class="principle__number mono" aria-hidden="true">০১</span>
+              <h3>ফিচারের আগে ওয়ার্কফ্লো</h3>
+              <p>আমরা আগে সিদ্ধান্ত, হ্যান্ডঅফ ও ব্যতিক্রমগুলো ম্যাপ করি। ফিচার তালিকা কাজের অনুসরণ করে, উল্টোটা নয়।</p>
+            </article>
+            <article class="principle">
+              <span class="principle__number mono" aria-hidden="true">০২</span>
+              <h3>ডিফল্টভাবে মডুলার</h3>
+              <p>কোর সিস্টেম এমনভাবে সাজানো হয়, যাতে ভিত্তি নতুন করে না বানিয়েই ফিচার, রোল ও ইন্টিগ্রেশন বাড়ানো যায়।</p>
+            </article>
+            <article class="principle">
+              <span class="principle__number mono" aria-hidden="true">০৩</span>
+              <h3>মোবাইল-ফার্স্ট, মোবাইল-পরে নয়</h3>
+              <p>গুরুত্বপূর্ণ কাজগুলো আপনার টিমের হাতে থাকা ডিভাইসেই ব্যবহারযোগ্য থাকে, শুধু চওড়া ডেস্কটপ স্ক্রিনে নয়।</p>
+            </article>
+            <article class="principle">
+              <span class="principle__number mono" aria-hidden="true">০৪</span>
+              <h3>ইন্টিগ্রেশন-সচেতন</h3>
+              <p>আমরা এমনভাবে ডিজাইন করি যাতে আপনার বর্তমান টুল, API ও ডেটার সঙ্গেই যায়—শূন্য থেকে শুরু করার ভান করি না।</p>
+            </article>
+          </div>
+
+          <div class="track-band">
+            <div class="track-band__copy">
+              <p class="eyebrow eyebrow--plain">দুই পথ, এক টিম</p>
+              <h3>TekNix পণ্য দিয়ে শুরু করুন, অথবা কাস্টম বিল্ড আনুন।</h3>
+              <p>দুই পথই শুরু হয় একই ডিসকভারি ও স্কোপ শৃঙ্খলা দিয়ে। আপনি পান স্পষ্ট পরবর্তী পদক্ষেপ, সাধারণ কোনো পিচ নয়।</p>
+            </div>
+            <div class="btn-row track-band__actions">
+              <a href="#contact" class="btn btn--primary" data-topic="Product fit discussion">পণ্যের উপযুক্ততা নিয়ে আলোচনা</a>
+              <a href="#contact" class="btn btn--secondary" data-topic="Custom software project">কাস্টম বিল্ডের স্কোপ করুন</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section products" id="products" aria-labelledby="products-title">
+        <div class="container">
+          <div class="split-head">
+            <div class="section-head">
+              <p class="eyebrow">TekNix SaaS স্যুট</p>
+              <h2 class="section-title" id="products-title">তিনটি পণ্য। প্রতিটির আলাদা কাজ।</h2>
+              <p class="section-lead">
+                প্রমাণিত ওয়ার্কফ্লোর জন্য ফোকাসড পণ্য ব্যবহার করুন, অথবা কাস্টম ইন্টিগ্রেশন ও নিজের অপারেটিং মডেলের সঙ্গে মিলিয়ে নিন।
+              </p>
+            </div>
+
+            <div class="filter-group" role="group" aria-label="পণ্য ফিল্টার">
+              <button class="filter-btn" type="button" data-product-filter="all" aria-pressed="true">সব পণ্য</button>
+              <button class="filter-btn" type="button" data-product-filter="texrp" aria-pressed="false">TexRP</button>
+              <button class="filter-btn" type="button" data-product-filter="rentex" aria-pressed="false">RenTEX</button>
+              <button class="filter-btn" type="button" data-product-filter="storeconnect" aria-pressed="false">StoreConnect</button>
+            </div>
+          </div>
+
+          <div class="product-grid" id="products-grid">
+            <article class="product-card product-card--texrp card card--interactive" data-product="texrp">
+              <div class="product-card__head">
+                <div class="product-card__identity">
+                  <span class="product-card__mark" aria-hidden="true">TX</span>
+                  <div>
+                    <h3 class="product-card__name">TexRP</h3>
+                    <p class="product-card__category">রিটেইল ও বিজনেস অপারেশনস</p>
+                  </div>
+                </div>
+                <span class="badge badge--accent">SaaS পণ্য</span>
+              </div>
+
+              <p class="product-card__desc">
+                শাখাজুড়ে ইনভেন্টরি, POS বিলিং, ক্রয় ও আর্থিক দৃশ্যমানতার জন্য একক অপারেশনস প্ল্যাটফর্ম।
+              </p>
+
+              <ul class="feature-list">
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 7"/></svg>
+                  মাল্টি-ওয়্যারহাউস ইনভেন্টরি ও ব্যাচ স্টক ট্র্যাকিং
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 7"/></svg>
+                  POS বিলিং, ইনভয়েসিং ও ট্যাক্স সারসংক্ষেপ
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 7"/></svg>
+                  রোল-ভিত্তিক অনুমতি ও অডিট ট্রেইল
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 7"/></svg>
+                  সাপ্লায়ার লেজার ও এক্সিকিউটিভ রিপোর্টিং
+                </li>
+              </ul>
+
+              <div class="product-card__actions">
+                <button class="btn btn--primary btn--block" type="button" data-product-open="texrp" data-product-key="texrp">
+                  TexRP-এর বিবরণ দেখুন
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </button>
+                <a href="#contact" class="btn btn--secondary btn--block" data-topic="TexRP demo">ডেমো চান</a>
+              </div>
+            </article>
+
+            <article class="product-card product-card--rentex card card--interactive" data-product="rentex">
+              <div class="product-card__head">
+                <div class="product-card__identity">
+                  <span class="product-card__mark" aria-hidden="true">RX</span>
+                  <div>
+                    <h3 class="product-card__name">RenTEX</h3>
+                    <p class="product-card__category">রেন্টাল ও অ্যাসেট অপারেশনস</p>
+                  </div>
+                </div>
+                <span class="badge badge--cyan">SaaS পণ্য</span>
+              </div>
+
+              <p class="product-card__desc">
+                প্রপার্টি, ফ্লিট ও ইকুইপমেন্ট অপারেটরদের জন্য এন্ড-টু-এন্ড রেন্টাল লাইফসাইকেল প্ল্যাটফর্ম, যারা আরও নিয়ন্ত্রিত শিডিউলিং ও বিলিং চান।
+              </p>
+
+              <ul class="feature-list">
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 7"/></svg>
+                  রিয়েল-টাইম অ্যাভেইলেবিলিটি ক্যালেন্ডার ও কনফ্লিক্ট প্রতিরোধ
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 7"/></svg>
+                  ডিজিটাল চুক্তি, ডিপোজিট ও চেক-ইন রেকর্ড
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 7"/></svg>
+                  রিকারিং বিলিং শিডিউল ও ওভারডিউ অ্যালার্ট
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 7"/></svg>
+                  মেইনটেন্যান্স লগ ও প্রতি অ্যাসেটের ব্যবহার
+                </li>
+              </ul>
+
+              <div class="product-card__actions">
+                <button class="btn btn--primary btn--block" type="button" data-product-open="rentex" data-product-key="rentex">
+                  RenTEX-এর বিবরণ দেখুন
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </button>
+                <a href="#contact" class="btn btn--secondary btn--block" data-topic="RenTEX demo">ডেমো চান</a>
+              </div>
+            </article>
+
+            <article class="product-card product-card--storeconnect card card--interactive" data-product="storeconnect">
+              <div class="product-card__head">
+                <div class="product-card__identity">
+                  <span class="product-card__mark" aria-hidden="true">SC</span>
+                  <div>
+                    <h3 class="product-card__name">StoreConnect</h3>
+                    <p class="product-card__category">স্টোরফ্রন্ট ও ক্যাটালগ</p>
+                  </div>
+                </div>
+                <span class="badge">স্টোরফ্রন্ট সমাধান</span>
+              </div>
+
+              <p class="product-card__desc">
+                নিজের সাইট ও সোশ্যাল চ্যানেলে বিক্রি করা রিটেইল টিমের জন্য মোবাইল-ফার্স্ট স্টোরফ্রন্ট ও ক্যাটালগ সিঙ্ক লেয়ার।
+              </p>
+
+              <ul class="feature-list">
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 7"/></svg>
+                  সংক্ষিপ্ত চেকআউট ফ্লোসহ মোবাইল-ফার্স্ট স্টোরফ্রন্ট
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 7"/></svg>
+                  সোশ্যাল ও ওয়েব চ্যানেলের জন্য ক্যাটালগ ফিড সিঙ্ক
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 7"/></svg>
+                  ছোট টিমের জন্য অর্ডার ও ফুলফিলমেন্ট ড্যাশবোর্ড
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 7"/></svg>
+                  TexRP-এর সঙ্গে ঐচ্ছিক ইনভেন্টরি সংযোগ
+                </li>
+              </ul>
+
+              <div class="product-card__actions">
+                <button class="btn btn--primary btn--block" type="button" data-product-open="storeconnect" data-product-key="storeconnect">
+                  StoreConnect-এর বিবরণ দেখুন
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </button>
+                <a href="#contact" class="btn btn--secondary btn--block" data-topic="StoreConnect demo">সেটআপ কল চান</a>
+              </div>
+            </article>
+          </div>
+
+          <p class="visually-hidden" id="product-filter-status" role="status" aria-live="polite"></p>
+
+          <div class="engagement" role="group" aria-labelledby="engagement-title">
+            <div class="engagement__head">
+              <div>
+                <p class="eyebrow eyebrow--plain">এনগেজমেন্ট অপশন</p>
+                <h3 id="engagement-title">নমনীয় ডিজাইন। কাজের পরিধি অনুযায়ী স্কোপ।</h3>
+                <p>প্রোডাক্ট ওয়াকথ্রু বা কাস্টম স্কোপ আলোচনা দিয়ে শুরু করুন। বাণিজ্যিক বিষয় ডিসকভারির পরে নিশ্চিত করা হয়।</p>
+              </div>
+              <p class="mono engagement__meta">মাসিক · বার্ষিক · কাস্টম</p>
+            </div>
+
+            <div class="tier-grid">
+              <article class="tier">
+                <div class="tier__head">
+                  <h4>স্টার্টার</h4>
+                  <span class="badge">একক লোকেশন</span>
+                </div>
+                <p class="tier__desc">অপ্রয়োজনীয় জটিলতা ছাড়া দৈনন্দিন অপারেশন ডিজিটাল করতে চাওয়া ছোট টিমের জন্য।</p>
+                <ul class="tier__list">
+                  <li>কোর প্রোডাক্ট অ্যাক্সেস</li>
+                  <li>গাইডেড অনবোর্ডিং ও সেটআপ</li>
+                  <li>স্ট্যান্ডার্ড সাপোর্ট চ্যানেল</li>
+                </ul>
+                <a href="#contact" class="btn btn--secondary btn--block" data-topic="SaaS Starter plan">স্টার্টার নিয়ে আলোচনা</a>
+              </article>
+
+              <article class="tier tier--featured">
+                <div class="tier__head">
+                  <h4>বিজনেস</h4>
+                  <span class="badge badge--accent">মাল্টি-ব্র্যাঞ্চ</span>
+                </div>
+                <p class="tier__desc">বাড়তে থাকা অপারেশনের জন্য, যেখানে অনুমতি, রিপোর্টিং ও সংযুক্ত সিস্টেম প্রয়োজন।</p>
+                <ul class="tier__list">
+                  <li>মাল্টি-ব্র্যাঞ্চ কনফিগারেশন</li>
+                  <li>ইন্টিগ্রেশন ও ক্যাটালগ সাপোর্ট</li>
+                  <li>প্রায়োরিটি টেকনিক্যাল সাপোর্ট</li>
+                </ul>
+                <a href="#contact" class="btn btn--primary btn--block" data-topic="SaaS Business plan">বিজনেস নিয়ে আলোচনা</a>
+              </article>
+
+              <article class="tier">
+                <div class="tier__head">
+                  <h4>এন্টারপ্রাইজ / কাস্টম</h4>
+                  <span class="badge">ডেডিকেটেড</span>
+                </div>
+                <p class="tier__desc">যেসব প্রতিষ্ঠানের কাস্টম মডিউল, ডেডিকেটেড ডিপ্লয়মেন্ট বা মাইগ্রেশন সাপোর্ট প্রয়োজন।</p>
+                <ul class="tier__list">
+                  <li>বিশেষ মডিউল ও ইন্টিগ্রেশন</li>
+                  <li>ডিপ্লয়মেন্ট অপশন</li>
+                  <li>মাইগ্রেশন ও টিম ট্রেনিং</li>
+                </ul>
+                <a href="#contact" class="btn btn--secondary btn--block" data-topic="SaaS Enterprise plan">এন্টারপ্রাইজ নিয়ে আলোচনা</a>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section services" id="services" aria-labelledby="services-title">
+        <div class="container">
+          <div class="split-head">
+            <div class="section-head">
+              <p class="eyebrow">কাস্টম ইঞ্জিনিয়ারিং</p>
+              <h2 class="section-title" id="services-title">পণ্যটি যখন এখনো নেই, আমরা তা তৈরি করি।</h2>
+              <p class="section-lead">
+                ম্যানুয়াল কাজ, বিচ্ছিন্ন টুল আর আর উপযুক্ত নয় এমন রেডিমেড সফটওয়্যার বদলাতে আমরা চারভাবে সাহায্য করি।
+              </p>
+            </div>
+            <p class="service-note"><span class="status-dot" aria-hidden="true"></span> প্রজেক্ট-ভিত্তিক বা চলমান এনগেজমেন্ট</p>
+          </div>
+
+          <div class="service-grid">
+            <article class="service-card service-card--brand">
+              <div class="service-card__top">
+                <span class="service-card__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 20h16M6 20V9l6-4 6 4v11"/>
+                    <path d="M9 20v-5h6v5M9.5 10.5h1M13.5 10.5h1"/>
+                  </svg>
+                </span>
+                <span class="service-card__number mono" aria-hidden="true">০১</span>
+              </div>
+              <h3>বিজনেস ওয়েবসাইট ও স্টোরফ্রন্ট</h3>
+              <p>
+                দ্রুত ও বিশ্বাসযোগ্য ওয়েব উপস্থিতি, যা পরবর্তী পদক্ষেপ স্পষ্ট করে—ক্যাটালগ, ইনকোয়ারি ফ্লো ও অর্ডার প্রক্রিয়া ছড়িয়ে না থেকে সংযুক্ত থাকে।
+              </p>
+              <p class="service-outcome"><span>যথাযথ যাদের জন্য</span> দোকান, সার্ভিস ব্যবসা এবং পুরোনো সাইট বদলাতে চাওয়া টিম।</p>
+              <div class="tag-list">
+                <span class="tag">কর্পোরেট সাইট</span>
+                <span class="tag">ই-কমার্স</span>
+                <span class="tag">ক্যাটালগ সিঙ্ক</span>
+              </div>
+              <div class="service-card__cta">
+                <a href="#contact" class="text-link" data-topic="Website or storefront">
+                  ওয়েবসাইটের স্কোপ করুন <span aria-hidden="true">→</span>
+                </a>
+              </div>
+            </article>
+
+            <article class="service-card service-card--cyan">
+              <div class="service-card__top">
+                <span class="service-card__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M8 9 4 12l4 3M16 9l4 3-4 3M14 5l-4 14"/>
+                    <path d="M3 4h18v16H3z" opacity=".25"/>
+                  </svg>
+                </span>
+                <span class="service-card__number mono" aria-hidden="true">০২</span>
+              </div>
+              <h3>ওয়েব অ্যাপ্লিকেশন ও ক্লায়েন্ট পোর্টাল</h3>
+              <p>
+                গ্রাহক ও কর্মীদের বুকিং, কেনা, জমা, অনুমোদন বা কাজ ট্র্যাক করার একটিই ফোকাসড জায়গা দিন—তাদের রোল অনুযায়ী অনুমতি ও ডেটা দৃশ্যমানতাসহ।
+              </p>
+              <p class="service-outcome"><span>যথাযথ যাদের জন্য</span> স্প্রেডশিট ও ইনবক্সজুড়ে বুকিং, অনুমোদন বা গ্রাহক-কাজ চালানো টিম।</p>
+              <div class="tag-list">
+                <span class="tag">ক্লায়েন্ট পোর্টাল</span>
+                <span class="tag">ড্যাশবোর্ড</span>
+                <span class="tag">রোল-ভিত্তিক অ্যাক্সেস</span>
+              </div>
+              <div class="service-card__cta">
+                <a href="#contact" class="text-link" data-topic="Web application or portal">
+                  ওয়েব অ্যাপের স্কোপ করুন <span aria-hidden="true">→</span>
+                </a>
+              </div>
+            </article>
+
+            <article class="service-card service-card--emerald">
+              <div class="service-card__top">
+                <span class="service-card__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M7.5 18.5h9a4 4 0 0 0 .6-7.95 5.5 5.5 0 0 0-10.6-1.4A4.5 4.5 0 0 0 7.5 18.5Z"/>
+                    <path d="M12 9v6M9.5 12.5 12 15l2.5-2.5"/>
+                  </svg>
+                </span>
+                <span class="service-card__number mono" aria-hidden="true">০৩</span>
+              </div>
+              <h3>কাস্টম SaaS ও প্রোডাক্ট ইঞ্জিনিয়ারিং</h3>
+              <p>
+                পুনরাবৃত্তিযোগ্য ওয়ার্কফ্লোকে সাবস্ক্রিপশন পণ্যে রূপ দিন—শুরু থেকেই টেন্যান্সি, বিলিং, অনুমতি ও অ্যাডমিন ভিত্তি ডিজাইনে রাখা হয়।
+              </p>
+              <p class="service-outcome"><span>যথাযথ যাদের জন্য</span> পুনরাবৃত্তিযোগ্য সার্ভিসকে পণ্যে রূপ দিতে চাওয়া ফাউন্ডার ও টিম।</p>
+              <div class="tag-list">
+                <span class="tag">MVP থেকে স্কেল</span>
+                <span class="tag">মাল্টি-টেন্যান্ট</span>
+                <span class="tag">সাবস্ক্রিপশন বিলিং</span>
+              </div>
+              <div class="service-card__cta">
+                <a href="#contact" class="text-link" data-topic="Custom SaaS product">
+                  প্রোডাক্ট ইঞ্জিনিয়ারিং নিয়ে আলোচনা <span aria-hidden="true">→</span>
+                </a>
+              </div>
+            </article>
+
+            <article class="service-card service-card--amber">
+              <div class="service-card__top">
+                <span class="service-card__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 4h16v16H4zM4 9h16M9 9v11"/>
+                    <path d="M12.5 12.5h3.5M12.5 16h3.5"/>
+                  </svg>
+                </span>
+                <span class="service-card__number mono" aria-hidden="true">০৪</span>
+              </div>
+              <h3>ইন্টারনাল বিজনেস সিস্টেম</h3>
+              <p>
+                বিচ্ছিন্ন স্প্রেডশিটের বদলে আপনার অপারেটিং প্রক্রিয়া অনুযায়ী ইন্টারনাল টুল—ক্রয়, ইনভেন্টরি, HR, রিপোর্টিং বা ফোকাসড ERP মডিউল।
+              </p>
+              <p class="service-outcome"><span>যথাযথ যাদের জন্য</span> স্প্রেডশিট বা এলোমেলো টুলের সংমিশ্রণে আর চলতে না চাওয়া অপারেশনস টিম।</p>
+              <div class="tag-list">
+                <span class="tag">ERP মডিউল</span>
+                <span class="tag">CRM</span>
+                <span class="tag">রিপোর্টিং</span>
+              </div>
+              <div class="service-card__cta">
+                <a href="#contact" class="text-link" data-topic="Internal business system">
+                  ইন্টারনাল সিস্টেম নিয়ে আলোচনা <span aria-hidden="true">→</span>
+                </a>
+              </div>
+            </article>
+          </div>
+
+          <div class="service-foot">
+            <p>ওয়ার্কফ্লো জানেন কিন্তু সিস্টেমের রূপ নিয়ে নিশ্চিত নন? এখান থেকেই শুরু করা স্বাভাবিক।</p>
+            <a href="#contact" class="text-link" data-topic="Custom software project">
+              সমস্যাটি বর্ণনা করুন <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--grid automation" id="automation" aria-labelledby="automation-title">
+        <div class="container automation__grid">
+          <div class="automation__content">
+            <div class="section-head">
+              <p class="eyebrow">ওয়ার্কফ্লো ও ইন্টিগ্রেশন ইঞ্জিনিয়ারিং</p>
+              <h2 class="section-title" id="automation-title">হ্যান্ডঅফগুলো স্বয়ংক্রিয় করুন।</h2>
+              <p class="section-lead">
+                আপনার ব্যবহৃত টুলগুলো আমরা সংযুক্ত করি, যাতে কেউ ট্যাবের মধ্যে কপি-পেস্ট না করেই অর্ডার, ইনভয়েস, আপডেট ও রিপোর্ট চলাচল করে।
+              </p>
+            </div>
+
+            <div class="capability-list">
+              <article class="capability capability--brand">
+                <span class="capability__dot" aria-hidden="true"></span>
+                <div>
+                  <h3>অর্ডার ও লিড রাউটিং</h3>
+                  <p>ওয়েব ফর্ম, স্টোরফ্রন্ট ও মেসেজিং চ্যানেল থেকে সংগ্রহ করুন, তারপর প্রতিটি আইটেম সঠিক কিউ বা সিস্টেমে পাঠান।</p>
+                </div>
+              </article>
+              <article class="capability capability--cyan">
+                <span class="capability__dot" aria-hidden="true"></span>
+                <div>
+                  <h3>API ব্রিজ ও সিঙ্ক</h3>
+                  <p>পেমেন্ট, কুরিয়ার, অ্যাকাউন্টিং ও ইন্টারনাল সিস্টেম সংযুক্ত করুন—প্রয়োজনীয় জায়গায় রিট্রাই ও মানবিক চেকপয়েন্টসহ।</p>
+                </div>
+              </article>
+              <article class="capability capability--emerald">
+                <span class="capability__dot" aria-hidden="true"></span>
+                <div>
+                  <h3>অপারেশনাল রিপোর্টিং</h3>
+                  <p>আপনার টিমের প্রয়োজনীয় সারসংক্ষেপ ও অ্যালার্ট নির্ধারণ করুন—প্রতিদিন সকালে দেখার আরেকটি ড্যাশবোর্ড না বাড়িয়েই।</p>
+                </div>
+              </article>
+            </div>
+
+            <div class="automation__actions">
+              <a href="#contact" class="btn btn--primary" data-topic="Workflow automation">
+                একটি অটোমেশন ম্যাপ করুন
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </a>
+              <p class="automation__note">অপ্রত্যাশিত পরিস্থিতির জন্যও ডিজাইন করা: রিট্রাই, অ্যালার্ট এবং প্রয়োজনে ম্যানুয়াল ওভাররাইড।</p>
+            </div>
+          </div>
+
+          <div class="simulator" role="group" aria-labelledby="simulator-title">
+            <div class="simulator__head">
+              <div>
+                <p class="simulator__kicker mono">ইন্টারঅ্যাকটিভ ওয়ার্কফ্লো প্রিভিউ</p>
+                <h3 id="simulator-title">একটি ওয়ার্কফ্লো ব্লুপ্রিন্ট বাছুন</h3>
+              </div>
+              <span class="badge badge--emerald">উদাহরণমূলক</span>
+            </div>
+
+            <div class="preset-tabs" role="group" aria-label="ওয়ার্কফ্লো প্রিসেট">
+              <button class="preset-btn" type="button" data-automation-flow="commerce" aria-pressed="true">অর্ডার → ERP</button>
+              <button class="preset-btn" type="button" data-automation-flow="rental" aria-pressed="false">বুকিং → বিলিং</button>
+              <button class="preset-btn" type="button" data-automation-flow="ops" aria-pressed="false">লিড → ট্রায়াজ</button>
+            </div>
+
+            <ol class="flow" id="automation-flow">
+              <li class="flow__node">
+                <div>
+                  <span class="flow__step">০১ · ট্রিগার</span>
+                  <p class="flow__title">নতুন অর্ডার গ্রহণ</p>
+                </div>
+                <span class="flow__meta">ওয়েব বা সোশ্যাল</span>
+              </li>
+              <li class="flow__node">
+                <div>
+                  <span class="flow__step">০২ · সিঙ্ক</span>
+                  <p class="flow__title">স্টক সংরক্ষিত ও ইনভয়েস তৈরি</p>
+                </div>
+                <span class="flow__meta">ERP লেজার</span>
+              </li>
+              <li class="flow__node">
+                <div>
+                  <span class="flow__step">০৩ · ডিসপ্যাচ</span>
+                  <p class="flow__title">কুরিয়ার কনসাইনমেন্ট তৈরি</p>
+                </div>
+                <span class="flow__meta">স্ট্যাটাস + রিসিপ্ট</span>
+              </li>
+            </ol>
+
+            <div class="simulator__foot">
+              <p id="automation-summary" role="status" aria-live="polite">
+                একটি ওয়েব বা সোশ্যাল অর্ডার সংরক্ষিত স্টক আইটেম, ইনভয়েস ও কুরিয়ার হ্যান্ডঅফে পরিণত হয়।
+              </p>
+              <a href="#contact" class="text-link" data-topic="Workflow automation">এটি বানান <span aria-hidden="true">→</span></a>
+            </div>
+            <p class="simulator__disclaimer">উদাহরণমূলক ওয়ার্কফ্লো। চূড়ান্ত ট্রিগার, সিস্টেম ও ফলব্যাক প্রতিটি প্রজেক্ট অনুযায়ী কনফিগার করা হয়।</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--muted work" id="work" aria-labelledby="work-title">
+        <div class="container">
+          <div class="split-head">
+            <div class="section-head">
+              <p class="eyebrow">পণ্য ও সমাধান প্যাটার্ন</p>
+              <h2 class="section-title" id="work-title">আমরা কী বানাই, কাছ থেকে দেখুন।</h2>
+              <p class="section-lead">
+                TekNix পণ্য ও প্রতিনিধিত্বমূলক আর্কিটেকচার প্যাটার্ন। প্রিভিউগুলো উদাহরণমূলক; প্রোডাক্ট ওয়াকথ্রু বা উপযুক্ত রেফারেন্স চেয়ে নিন।
+              </p>
+            </div>
+            <div class="filter-group" role="group" aria-label="কাজ ফিল্টার">
+              <button class="filter-btn" type="button" data-work-filter="all" aria-pressed="true">সব</button>
+              <button class="filter-btn" type="button" data-work-filter="products" aria-pressed="false">পণ্য</button>
+              <button class="filter-btn" type="button" data-work-filter="web" aria-pressed="false">ওয়েব ও কমার্স</button>
+              <button class="filter-btn" type="button" data-work-filter="automation" aria-pressed="false">অটোমেশন</button>
+            </div>
+          </div>
+
+          <p class="work__policy">অনুমতি না থাকলে ক্লায়েন্টের কাজ ব্যক্তিগতভাবে শেয়ার করা হয়।</p>
+
+          <div class="work-grid">
+            <article class="work-card card card--interactive" data-work-cat="products">
+              <div class="work-preview work-preview--indigo" aria-hidden="true">
+                <div class="work-preview__bar">
+                  <span>ইনভেন্টরি ওভারভিউ</span>
+                  <span class="work-preview__badge">উদাহরণমূলক</span>
+                </div>
+                <div class="mock-stats">
+                  <div class="mock-stat"><span>স্টক মূল্য</span><i style="--w: 72%"></i></div>
+                  <div class="mock-stat"><span>চলমান PO</span><i style="--w: 48%"></i></div>
+                  <div class="mock-stat"><span>শাখা</span><i style="--w: 86%"></i></div>
+                </div>
+                <div class="mock-list">
+                  <div class="mock-row"><span>ওয়্যারহাউস A</span><strong>১,২৮৪ ইউনিট</strong><span class="mock-pill mock-pill--green">স্টকে আছে</span></div>
+                  <div class="mock-row"><span>ওয়্যারহাউস B</span><strong>৭৬৮ ইউনিট</strong><span class="mock-pill">কম</span></div>
+                  <div class="mock-row"><span>সাপ্লায়ার লেজার</span><strong>৩টি বকেয়া</strong><span class="mock-pill mock-pill--blue">পর্যালোচনা</span></div>
+                </div>
+              </div>
+              <div class="work-card__body">
+                <div class="work-card__meta"><span>পণ্য · ERP ও POS</span><span class="badge badge--accent">TekNix পণ্য</span></div>
+                <h3>TexRP অপারেশনস স্যুট</h3>
+                <p>শাখাজুড়ে ইনভেন্টরি, পয়েন্ট-অফ-সেল বিলিং, ক্রয়, সাপ্লায়ার লেজার ও আর্থিক রিপোর্টিং।</p>
+              </div>
+              <div class="work-card__foot">
+                <button class="text-link" type="button" data-product-open="texrp">পণ্যের বিবরণ দেখুন <span aria-hidden="true">→</span></button>
+                <a href="#contact" class="work-card__secondary" data-topic="TexRP demo">ডেমো চান</a>
+              </div>
+            </article>
+
+            <article class="work-card card card--interactive" data-work-cat="products">
+              <div class="work-preview work-preview--cyan" aria-hidden="true">
+                <div class="work-preview__bar">
+                  <span>বুকিং শিডিউল</span>
+                  <span class="work-preview__badge">উদাহরণমূলক</span>
+                </div>
+                <div class="mock-list">
+                  <div class="mock-row"><span>ফ্লিট ইউনিট A-14</span><strong>আজ → ১৮ ডিসে</strong><span class="mock-pill mock-pill--green">সক্রিয় লিজ</span></div>
+                  <div class="mock-row"><span>ইকুইপমেন্ট E-09</span><strong>এখনই পাওয়া যাচ্ছে</strong><span class="mock-pill mock-pill--blue">প্রস্তুত</span></div>
+                  <div class="mock-row"><span>স্টুডিও ইউনিট S-02</span><strong>ফেরত ২১ ডিসে</strong><span class="mock-pill">শিগগির বকেয়া</span></div>
+                </div>
+                <div class="mock-timeline">
+                  <span style="--start: 6%; --span: 42%"></span>
+                  <span style="--start: 52%; --span: 30%"></span>
+                </div>
+              </div>
+              <div class="work-card__body">
+                <div class="work-card__meta"><span>পণ্য · রেন্টাল ও অ্যাসেট</span><span class="badge badge--cyan">TekNix পণ্য</span></div>
+                <h3>RenTEX রেন্টাল প্ল্যাটফর্ম</h3>
+                <p>অ্যাভেইলেবিলিটি, চুক্তি, ডিপোজিট, মেইনটেন্যান্স ও রিকারিং বিলিং একই অ্যাসেট রেকর্ডের সঙ্গে যুক্ত।</p>
+              </div>
+              <div class="work-card__foot">
+                <button class="text-link" type="button" data-product-open="rentex">পণ্যের বিবরণ দেখুন <span aria-hidden="true">→</span></button>
+                <a href="#contact" class="work-card__secondary" data-topic="RenTEX demo">ডেমো চান</a>
+              </div>
+            </article>
+
+            <article class="work-card card card--interactive" data-work-cat="products web">
+              <div class="work-preview work-preview--amber" aria-hidden="true">
+                <div class="work-preview__bar">
+                  <span>স্টোরফ্রন্ট প্রিভিউ</span>
+                  <span class="work-preview__badge">উদাহরণমূলক</span>
+                </div>
+                <div class="mock-catalog">
+                  <div class="mock-product"><span class="mock-product__image"></span><span class="mock-product__line"></span><span class="mock-product__price"></span></div>
+                  <div class="mock-product"><span class="mock-product__image"></span><span class="mock-product__line"></span><span class="mock-product__price"></span></div>
+                  <div class="mock-product"><span class="mock-product__image"></span><span class="mock-product__line"></span><span class="mock-product__price"></span></div>
+                </div>
+                <div class="mock-order"><span>ক্যাটালগ সিঙ্ক</span><strong>৩টি চ্যানেল সংযুক্ত</strong><span class="mock-pill mock-pill--green">প্রস্তুত</span></div>
+              </div>
+              <div class="work-card__body">
+                <div class="work-card__meta"><span>পণ্য · স্টোরফ্রন্ট</span><span class="badge">TekNix পণ্য</span></div>
+                <h3>StoreConnect স্টোরফ্রন্ট</h3>
+                <p>ওয়েব ও সোশ্যাল চ্যানেলে বিক্রি করা রিটেইল টিমের জন্য মোবাইল-ফার্স্ট ক্যাটালগ ও অর্ডার লেয়ার।</p>
+              </div>
+              <div class="work-card__foot">
+                <button class="text-link" type="button" data-product-open="storeconnect">পণ্যের বিবরণ দেখুন <span aria-hidden="true">→</span></button>
+                <a href="#contact" class="work-card__secondary" data-topic="StoreConnect demo">সেটআপ নিয়ে আলোচনা</a>
+              </div>
+            </article>
+
+            <article class="work-card card card--interactive" data-work-cat="automation">
+              <div class="work-preview work-preview--emerald" aria-hidden="true">
+                <div class="work-preview__bar">
+                  <span>অর্ডার-টু-ডিসপ্যাচ ফ্লো</span>
+                  <span class="work-preview__badge">উদাহরণমূলক</span>
+                </div>
+                <div class="mock-flow">
+                  <span class="mock-node">অর্ডার</span>
+                  <i aria-hidden="true">→</i>
+                  <span class="mock-node">ERP স্টক</span>
+                  <i aria-hidden="true">→</i>
+                  <span class="mock-node">কুরিয়ার</span>
+                </div>
+                <div class="mock-console">
+                  <span>webhook.received()</span>
+                  <span>inventory.reserve()</span>
+                  <span>invoice.create()</span>
+                </div>
+              </div>
+              <div class="work-card__body">
+                <div class="work-card__meta"><span>সমাধান প্যাটার্ন · অটোমেশন</span><span class="badge">উদাহরণমূলক প্যাটার্ন</span></div>
+                <h3>অর্ডার-টু-ডিসপ্যাচ পাইপলাইন</h3>
+                <p>অর্ডার, স্টক কাটা, ইনভয়েস তৈরি ও কুরিয়ার হ্যান্ডঅফ সংযুক্ত করা একটি ইভেন্ট-চালিত প্যাটার্ন।</p>
+              </div>
+              <div class="work-card__foot">
+                <a href="#contact" class="text-link" data-topic="Workflow automation">এই প্যাটার্ন নিয়ে আলোচনা <span aria-hidden="true">→</span></a>
+                <a class="work-card__secondary" href="#automation">সিমুলেটর খুলুন</a>
+              </div>
+            </article>
+
+            <article class="work-card card card--interactive" data-work-cat="web">
+              <div class="work-preview work-preview--slate" aria-hidden="true">
+                <div class="work-preview__bar">
+                  <span>ক্লায়েন্ট পোর্টাল প্রিভিউ</span>
+                  <span class="work-preview__badge">উদাহরণমূলক</span>
+                </div>
+                <div class="mock-portal">
+                  <div class="mock-sidebar"><span></span><span></span><span></span><span></span></div>
+                  <div class="mock-panel">
+                    <div class="mock-panel__head"><span>প্রজেক্ট ওয়ার্কস্পেস</span><span class="mock-pill mock-pill--green">সঠিক পথে</span></div>
+                    <div class="mock-check"><i></i><span>স্কোপ অনুমোদিত</span></div>
+                    <div class="mock-check"><i></i><span>ফাইল আপলোড হয়েছে</span></div>
+                    <div class="mock-check"><i></i><span>পরবর্তী রিভিউ নির্ধারিত</span></div>
+                  </div>
+                </div>
+              </div>
+              <div class="work-card__body">
+                <div class="work-card__meta"><span>সমাধান প্যাটার্ন · ওয়েব অ্যাপ</span><span class="badge">উদাহরণমূলক প্যাটার্ন</span></div>
+                <h3>ক্লায়েন্ট পোর্টাল ও ওয়ার্কফ্লো</h3>
+                <p>জমা দেওয়া, অনুমোদন, ডকুমেন্ট ও স্ট্যাটাস দৃশ্যমানতার জন্য ফোকাসড গ্রাহক ওয়ার্কস্পেস।</p>
+              </div>
+              <div class="work-card__foot">
+                <a href="#contact" class="text-link" data-topic="Web application or portal">পোর্টাল তৈরি শুরু করুন <span aria-hidden="true">→</span></a>
+                <span class="work-card__mono">রেসপন্সিভ UI</span>
+              </div>
+            </article>
+
+            <article class="work-card card card--interactive" data-work-cat="automation">
+              <div class="work-preview work-preview--dusk" aria-hidden="true">
+                <div class="work-preview__bar">
+                  <span>দৈনিক অপস ডাইজেস্ট</span>
+                  <span class="work-preview__badge">উদাহরণমূলক</span>
+                </div>
+                <div class="mock-digest">
+                  <div class="mock-digest__head"><span>আজ · ০৮:০০</span><span class="mock-pill mock-pill--blue">নির্ধারিত</span></div>
+                  <div class="mock-digest__row"><span>স্টক অ্যালার্ট</span><i style="--w: 78%"></i><strong>৪</strong></div>
+                  <div class="mock-digest__row"><span>বকেয়া ইনভয়েস</span><i style="--w: 54%"></i><strong>৭</strong></div>
+                  <div class="mock-digest__row"><span>নতুন লিড</span><i style="--w: 36%"></i><strong>৩</strong></div>
+                </div>
+              </div>
+              <div class="work-card__body">
+                <div class="work-card__meta"><span>সমাধান প্যাটার্ন · অটোমেশন</span><span class="badge">উদাহরণমূলক প্যাটার্ন</span></div>
+                <h3>দৈনিক অপারেশন ডাইজেস্ট</h3>
+                <p>নির্ধারিত সারসংক্ষেপ, যা টিমের প্রয়োজনীয় ব্যতিক্রম ও সিদ্ধান্ত এক বার্তায় আনে।</p>
+              </div>
+              <div class="work-card__foot">
+                <a href="#contact" class="text-link" data-topic="Workflow automation">একটি অটোমেশন নিয়ে আলোচনা <span aria-hidden="true">→</span></a>
+                <span class="work-card__mono">নির্ধারিত রিপোর্টিং</span>
+              </div>
+            </article>
+          </div>
+
+          <p class="visually-hidden" id="work-filter-status" role="status" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <section class="section contact" id="contact" aria-labelledby="contact-title">
+        <div class="container contact__grid">
+          <div class="contact__copy">
+            <div class="section-head">
+              <p class="eyebrow">কথা শুরু করুন</p>
+              <h2 class="section-title" id="contact-title">কোন জিনিসটি আরও ভালোভাবে কাজ করা দরকার, বলুন।</h2>
+              <p class="section-lead">
+                TekNix পণ্য যাচাই করছেন বা কাস্টম বিল্ড শুরু করছেন—ওয়ার্কফ্লো ও সীমাবদ্ধতাগুলো শেয়ার করুন। আমরা ফোকাসড পরবর্তী পদক্ষেপ জানাব।
+              </p>
+            </div>
+
+            <div class="contact-methods">
+              <div class="contact-method">
+                <span class="contact-method__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+                </span>
+                <div class="contact-method__copy">
+                  <span class="contact-method__label">ইমেইল</span>
+                  <a href="mailto:hello@teknixinfosys.com">hello@teknixinfosys.com</a>
+                </div>
+                <button class="icon-btn contact-method__copy" type="button" data-copy-email aria-label="ইমেইল ঠিকানা কপি করুন">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>
+                </button>
+              </div>
+
+              <div class="contact-method">
+                <span class="contact-method__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/></svg>
+                </span>
+                <div class="contact-method__copy">
+                  <span class="contact-method__label">অবস্থান</span>
+                  <p>ঢাকা, বাংলাদেশ</p>
+                </div>
+              </div>
+            </div>
+
+            <ul class="contact-points">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 7"/></svg>
+                TexRP, RenTEX ও StoreConnect-এর প্রোডাক্ট ওয়াকথ্রু
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 7"/></svg>
+                কাস্টম ওয়েবসাইট, পোর্টাল, ইন্টারনাল সিস্টেম ও ইন্টিগ্রেশন
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 7"/></svg>
+                বর্তমান সিস্টেমের মাইগ্রেশন, সম্প্রসারণ বা প্রতিস্থাপন
+              </li>
+            </ul>
+
+            <p class="contact-direct">
+              সরাসরি লিখতে চান? ইমেইল করুন
+              <a href="mailto:hello@teknixinfosys.com">hello@teknixinfosys.com</a>।
+            </p>
+          </div>
+
+          <div class="inquiry-card">
+            <div class="inquiry-card__head">
+              <div>
+                <p class="eyebrow eyebrow--plain">প্রজেক্ট ইনকোয়ারি</p>
+                <h3 class="inquiry-card__title">একটি ইমেইল ড্রাফট তৈরি করুন</h3>
+                <p class="inquiry-card__intro">
+                  প্রথম উত্তরটি কাজে লাগার মতো যথেষ্ট প্রসঙ্গ দিন। এই ফর্ম আপনার নিজের ইমেইল অ্যাপে একটি ড্রাফট তৈরি করে।
+                </p>
+              </div>
+              <span class="badge badge--accent" id="form-selected-badge" aria-live="polite" hidden></span>
+            </div>
+
+            <form class="inquiry-form" id="inquiry-form" action="mailto:hello@teknixinfosys.com" method="post" enctype="text/plain">
+              <div class="form-grid">
+                <div class="field">
+                  <label for="inq-name">নাম <span class="form-required" aria-hidden="true">*</span></label>
+                  <input class="input" id="inq-name" name="name" type="text" autocomplete="name" maxlength="120" required aria-describedby="inq-name-error">
+                  <p class="field-error" id="inq-name-error" hidden></p>
+                </div>
+
+                <div class="field">
+                  <label for="inq-email">কর্মক্ষেত্রের ইমেইল <span class="form-required" aria-hidden="true">*</span></label>
+                  <input class="input" id="inq-email" name="email" type="email" autocomplete="email" maxlength="254" inputmode="email" required aria-describedby="inq-email-error">
+                  <p class="field-error" id="inq-email-error" hidden></p>
+                </div>
+
+                <div class="field">
+                  <label for="inq-company">প্রতিষ্ঠান <span class="field-optional">(ঐচ্ছিক)</span></label>
+                  <input class="input" id="inq-company" name="company" type="text" autocomplete="organization" maxlength="120" aria-describedby="inq-company-error">
+                  <p class="field-error" id="inq-company-error" hidden></p>
+                </div>
+
+                <div class="field">
+                  <label for="inq-topic">বিষয় <span class="form-required" aria-hidden="true">*</span></label>
+                  <select class="select" id="inq-topic" name="topic" required aria-describedby="inq-topic-error">
+                    <option value="" selected disabled>একটি বিষয় বাছুন</option>
+                    <optgroup label="TekNix পণ্য">
+                      <option value="TexRP demo">TexRP ডেমো</option>
+                      <option value="RenTEX demo">RenTEX ডেমো</option>
+                      <option value="StoreConnect demo">StoreConnect ডেমো</option>
+                    </optgroup>
+                    <optgroup label="কাস্টম ইঞ্জিনিয়ারিং">
+                      <option value="Website or storefront">ওয়েবসাইট বা স্টোরফ্রন্ট</option>
+                      <option value="Web application or portal">ওয়েব অ্যাপ্লিকেশন বা পোর্টাল</option>
+                      <option value="Custom SaaS product">কাস্টম SaaS পণ্য</option>
+                      <option value="Internal business system">ইন্টারনাল বিজনেস সিস্টেম</option>
+                      <option value="Workflow automation">ওয়ার্কফ্লো অটোমেশন</option>
+                      <option value="Custom software project">কাস্টম সফটওয়্যার প্রজেক্ট</option>
+                    </optgroup>
+                    <optgroup label="এনগেজমেন্ট">
+                      <option value="Product fit discussion">পণ্যের উপযুক্ততা নিয়ে আলোচনা</option>
+                      <option value="SaaS Starter plan">SaaS স্টার্টার প্ল্যান</option>
+                      <option value="SaaS Business plan">SaaS বিজনেস প্ল্যান</option>
+                      <option value="SaaS Enterprise plan">SaaS এন্টারপ্রাইজ প্ল্যান</option>
+                      <option value="Something else">অন্য কিছু</option>
+                    </optgroup>
+                  </select>
+                  <p class="field-error" id="inq-topic-error" hidden></p>
+                </div>
+
+                <div class="field field--full">
+                  <label for="inq-message">কোন জিনিসটি উন্নত করতে চান? <span class="form-required" aria-hidden="true">*</span></label>
+                  <textarea class="textarea" id="inq-message" name="message" rows="5" maxlength="2000" required aria-describedby="inq-message-hint inq-message-error"></textarea>
+                  <p class="field-hint" id="inq-message-hint">বর্তমান ওয়ার্কফ্লো, সমস্যা, সময়সীমা বা জড়িত সিস্টেম—কয়েকটি বাক্যেই যথেষ্ট।</p>
+                  <p class="field-error" id="inq-message-error" hidden></p>
+                </div>
+              </div>
+
+              <div class="inquiry-form__note">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
+                <p>এই পেজ আপনার বার্তা পাঠায় না বা সংরক্ষণ করে না। এটি আপনার ইমেইল অ্যাপে একটি ড্রাফট তৈরি করে; আপনি সেখানে Send চাপার আগে TekNix-এর কাছে কিছুই যায় না।</p>
+              </div>
+
+              <p class="form-status" id="form-status" role="status" aria-live="polite" tabindex="-1" hidden></p>
+
+              <div class="inquiry-form__actions">
+                <button class="btn btn--primary" type="submit" id="inq-submit">
+                  ইমেইল ড্রাফট তৈরি করুন
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </button>
+                <button class="btn btn--secondary" type="button" data-copy-email>ইমেইল ঠিকানা কপি করুন</button>
+                <p class="form-required-note"><span aria-hidden="true">*</span> আবশ্যক ঘর</p>
+              </div>
+
+              <div class="draft" id="draft-panel" hidden>
+                <div class="draft__head">
+                  <div>
+                    <p class="draft__kicker mono">ড্রাফট প্রস্তুত</p>
+                    <h4>কিছুই পাঠানো হয়নি।</h4>
+                  </div>
+                  <span class="badge">পাঠানো হয়নি</span>
+                </div>
+                <p class="draft__copy">
+                  প্রস্তুত হলে আপনার ইমেইল অ্যাপে ড্রাফটটি খুলে সেখানে Send চাপুন, অথবা লেখাটি আপনার পছন্দের যেকোনো ইমেইলে কপি করুন।
+                </p>
+                <div class="draft__actions">
+                  <a class="btn btn--primary" id="draft-open" href="mailto:hello@teknixinfosys.com">ইমেইল ড্রাফট খুলুন</a>
+                  <button class="btn btn--secondary" id="draft-copy" type="button">ইমেইল লেখা কপি করুন</button>
+                </div>
+                <details class="draft__details">
+                  <summary>ড্রাফট প্রিভিউ</summary>
+                  <pre class="draft__preview" id="draft-preview"></pre>
+                </details>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer__top">
+        <div class="footer__brand">
+          <a class="brand" href="#top" aria-label="TekNix InfoSys Ltd. · SaaS ও ইঞ্জিনিয়ারিং — উপরে ফিরুন">
+            <span class="brand__mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 6h16"/>
+                <path d="M12 6v13"/>
+                <path d="M7 11l5 5 5-5" opacity=".72"/>
+                <circle cx="12" cy="19" r="1.35" fill="currentColor" stroke="none"/>
+              </svg>
+            </span>
+            <span class="brand__copy">
+              <span class="brand__name">TekNix <span>InfoSys</span></span>
+              <span class="brand__tagline">Ltd. · SaaS ও ইঞ্জিনিয়ারিং</span>
+            </span>
+          </a>
+          <p class="footer__statement">
+            বিচ্ছিন্ন টুলের সীমা ছাড়িয়ে যাওয়া অপারেশনের জন্য SaaS পণ্য ও কাস্টম সফটওয়্যার।
+          </p>
+          <a class="footer__back" href="#top">উপরে ফিরুন <span aria-hidden="true">↑</span></a>
+        </div>
+
+        <nav class="footer__nav" aria-label="ফুটার">
+          <div class="footer__col">
+            <h2 class="footer__heading">পণ্য</h2>
+            <button class="footer__link" type="button" data-product-open="texrp">TexRP</button>
+            <button class="footer__link" type="button" data-product-open="rentex">RenTEX</button>
+            <button class="footer__link" type="button" data-product-open="storeconnect">StoreConnect</button>
+            <a class="footer__link" href="#products">পণ্যের ওভারভিউ</a>
+          </div>
+
+          <div class="footer__col">
+            <h2 class="footer__heading">প্রতিষ্ঠান</h2>
+            <a class="footer__link" href="#approach">আমরা যেভাবে তৈরি করি</a>
+            <a class="footer__link" href="#services">কাস্টম ডেভেলপমেন্ট</a>
+            <a class="footer__link" href="#automation">অটোমেশন</a>
+            <a class="footer__link" href="#work">কাজ</a>
+          </div>
+
+          <div class="footer__col">
+            <h2 class="footer__heading">যোগাযোগ</h2>
+            <a class="footer__link" href="mailto:hello@teknixinfosys.com">hello@teknixinfosys.com</a>
+            <p class="footer__location">ঢাকা, বাংলাদেশ</p>
+            <a href="#contact" class="footer__link" data-topic="Custom software project">প্রজেক্ট শুরু করুন</a>
+          </div>
+        </nav>
+      </div>
+
+      <div class="container footer__bottom">
+        <p>© ২০২৬ TekNix InfoSys Ltd. সর্বস্বত্ব সংরক্ষিত।</p>
+        <p class="footer__note">পণ্যের প্রিভিউ উদাহরণমূলক। অনুমতি না থাকলে ক্লায়েন্টের কাজ ব্যক্তিগতভাবে শেয়ার করা হয়।</p>
+      </div>
+    </footer>
+  </div>
+
+  <div class="modal" id="product-modal" hidden>
+    <div class="modal__backdrop" data-modal-close aria-hidden="true"></div>
+    <div class="modal__dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="modal-description" tabindex="-1">
+      <div class="modal__head">
+        <div>
+          <span class="badge badge--accent" id="modal-badge">TekNix পণ্য</span>
+          <h2 class="modal__title" id="modal-title">পণ্য</h2>
+          <p class="modal__subtitle" id="modal-subtitle"></p>
+        </div>
+        <button class="icon-btn" type="button" data-modal-close aria-label="পণ্যের বিবরণ বন্ধ করুন">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+
+      <div class="modal__body">
+        <p class="modal__description" id="modal-description"></p>
+
+        <div>
+          <h3 class="modal__label" id="modal-features-title">মূল সক্ষমতা</h3>
+          <ul class="modal__features" id="modal-features" aria-labelledby="modal-features-title"></ul>
+        </div>
+
+        <div class="modal__note">
+          <h3 class="modal__label">ডিপ্লয়মেন্ট ও এনগেজমেন্ট</h3>
+          <p id="modal-licensing"></p>
+        </div>
+      </div>
+
+      <div class="modal__foot">
+        <button class="btn btn--secondary" type="button" data-modal-close>বন্ধ করুন</button>
+        <button class="btn btn--primary" id="modal-cta" type="button">ডেমো চান</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

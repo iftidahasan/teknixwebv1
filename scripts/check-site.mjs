@@ -117,13 +117,18 @@ async function readOptional(relativePath) {
 }
 
 const html = await readFile(path.join(root, "index.html"), "utf8");
+const bnHtml = await readFile(path.join(root, "bn/index.html"), "utf8");
 const css = await readFile(path.join(root, "assets/css/styles.css"), "utf8");
 const js = await readFile(path.join(root, "assets/js/main.js"), "utf8");
-const manifestText = await readFile(path.join(root, "assets/brand/site.webmanifest"), "utf8");
+const manifestText = await readFile(path.join(root, "site.webmanifest"), "utf8");
 
 const tags = collect(/<[a-z][^>]*>/gi, html).map(([source]) => readTag(source)).filter(Boolean);
 const allIds = tags.map((item) => item.attrs.get("id")).filter(Boolean);
 const idSet = new Set(allIds);
+
+const bnTags = collect(/<[a-z][^>]*>/gi, bnHtml).map(([source]) => readTag(source)).filter(Boolean);
+const bnAllIds = bnTags.map((item) => item.attrs.get("id")).filter(Boolean);
+const bnIdSet = new Set(bnAllIds);
 
 console.log("TekNix InfoSys — static site checks");
 console.log(`Root: ${root}\n`);
@@ -147,6 +152,46 @@ check(
   `${description.length} chars`,
 );
 check("theme-color is present", /<meta\s+name="theme-color"/i.test(html) && /<meta\s+name="theme-color"[^>]*\bid="theme-color"/i.test(html));
+
+console.log("\nBilingual document metadata");
+check("Bangla document language is set", /<html\b[^>]*\blang="bn"/i.test(bnHtml));
+const bnTitle = bnHtml.match(/<title>([\s\S]*?)<\/title>/i)?.[1]?.trim() ?? "";
+const bnDescription = bnHtml.match(/<meta\s+name="description"\s+content="([^"]*)"/i)?.[1] ?? "";
+check("Bangla title is present and localised", /[\u0980-\u09FF]/.test(bnTitle) && bnTitle.length >= 20 && bnTitle.length <= 80, `${bnTitle.length} chars`);
+check("Bangla meta description is present and localised", /[\u0980-\u09FF]/.test(bnDescription) && bnDescription.length >= 80 && bnDescription.length <= 220, `${bnDescription.length} chars`);
+const bnOgTitle = /<meta\s+property="og:title"\s+content="([^"]+)"/i.exec(bnHtml)?.[1] ?? "";
+const bnOgDescription = /<meta\s+property="og:description"\s+content="([^"]+)"/i.exec(bnHtml)?.[1] ?? "";
+const bnTwitterTitle = /<meta\s+name="twitter:title"\s+content="([^"]+)"/i.exec(bnHtml)?.[1] ?? "";
+const bnTwitterDescription = /<meta\s+name="twitter:description"\s+content="([^"]+)"/i.exec(bnHtml)?.[1] ?? "";
+check("Bangla Open Graph metadata is localised", /[\u0980-\u09FF]/.test(bnOgTitle) && /[\u0980-\u09FF]/.test(bnOgDescription));
+check("Bangla Twitter metadata is localised", /[\u0980-\u09FF]/.test(bnTwitterTitle) && /[\u0980-\u09FF]/.test(bnTwitterDescription));
+check("Bangla page declares bn_BD locale", /<meta\s+property="og:locale"\s+content="bn_BD"/i.test(bnHtml) && /<meta\s+property="og:locale:alternate"\s+content="en_US"/i.test(bnHtml));
+check("English page declares en_US locale", /<meta\s+property="og:locale"\s+content="en_US"/i.test(html) && /<meta\s+property="og:locale:alternate"\s+content="bn_BD"/i.test(html));
+check(
+  "canonical and hreflang links are absent or absolute",
+  [...html.matchAll(/<link\s+[^>]*\b(?:rel="(?:canonical|alternate)"|hreflang="[^"]*")[^>]*>/gi), ...bnHtml.matchAll(/<link\s+[^>]*\b(?:rel="(?:canonical|alternate)"|hreflang="[^"]*")[^>]*>/gi)]
+    .every(([tag]) => /href="https?:\/\//i.test(tag)),
+);
+check(
+  "language switches sit beside the theme control",
+  /<div class="header__actions">\s*<a class="lang-toggle"[^>]*data-lang-switch="bn"[^>]*>BN<\/a>\s*<button class="icon-btn theme-toggle"/i.test(html) &&
+    /<div class="header__actions">\s*<a class="lang-toggle"[^>]*data-lang-switch="en"[^>]*>EN<\/a>\s*<button class="icon-btn theme-toggle"/i.test(bnHtml),
+);
+check(
+  "language preference is persisted without blocking no-JS navigation",
+  html.includes("teknix-lang") && bnHtml.includes("teknix-lang") &&
+    /localStorage\.setItem\("teknix-lang"/.test(js) &&
+    /localStorage\.setItem\(['"]teknix-lang['"]/.test(html) &&
+    /localStorage\.setItem\(['"]teknix-lang['"]/.test(bnHtml),
+);
+check(
+  "Bangladesh-aware root routing is present and bounded",
+  /Asia\/Dhaka/.test(html) && /savedLang === 'bn'/.test(html) && /window\.location\.replace\('bn\/'\)/.test(html),
+);
+check(
+  "Bangla page only redirects on an explicit English request",
+  /forced === 'en'/.test(bnHtml) && /window\.location\.replace\('\.\.\/'\)/.test(bnHtml) && !/Asia\/Dhaka/.test(bnHtml),
+);
 
 const og = {
   type: /<meta\s+property="og:type"\s+content="([^"]+)"/i.exec(html)?.[1],
@@ -172,7 +217,7 @@ if (!/<meta\s+property="og:image"/i.test(html)) {
 console.log("\nIcons and manifest");
 check("favicon link is present", /<link\s+rel="icon"[^>]*href="assets\/brand\/favicon\.svg"/i.test(html));
 check("apple-touch-icon link is present", /<link\s+rel="apple-touch-icon"[^>]*href="assets\/brand\/apple-touch-icon\.png"/i.test(html));
-check("manifest link is present", /<link\s+rel="manifest"[^>]*href="assets\/brand\/site\.webmanifest"/i.test(html));
+check("manifest link is present", /<link\s+rel="manifest"[^>]*href="site\.webmanifest"/i.test(html));
 
 let manifest = null;
 try {
@@ -196,7 +241,7 @@ if (manifest) {
   );
   check("manifest maps PNG icons", Array.isArray(manifest.icons) && manifest.icons.length >= 2);
   for (const icon of manifest.icons ?? []) {
-    const iconPath = path.resolve(root, "assets/brand", icon.src);
+    const iconPath = path.resolve(root, icon.src);
     if (!(await fileExists(iconPath))) {
       fail("manifest icon exists", icon.src);
       continue;
@@ -237,6 +282,43 @@ for (let index = 1; index < headings.length; index += 1) {
 }
 check("heading levels do not skip", !headingSkip, headingSkip ?? `${headings.length} headings`);
 
+console.log("\nBilingual structure parity");
+check("Bangla page has one main landmark", bnTags.filter((item) => item.tag === "main").length === 1);
+check("Bangla page has exactly one h1", bnTags.filter((item) => item.tag === "h1").length === 1);
+check("Bangla page has header and footer landmarks", bnTags.some((item) => item.tag === "header") && bnTags.some((item) => item.tag === "footer"));
+check("Bangla IDs are unique", bnIdSet.size === bnAllIds.length, `${bnIdSet.size} unique`);
+check("both pages expose the same IDs", bnIdSet.size === idSet.size && [...idSet].every((id) => bnIdSet.has(id)), `${idSet.size} shared`);
+const topicValuesEnglish = [...new Set(collect(/data-topic="([^"]*)"/gi, html).map((match) => match[1]))].sort();
+const topicValuesBangla = [...new Set(collect(/data-topic="([^"]*)"/gi, bnHtml).map((match) => match[1]))].sort();
+check("topic routing values are language-neutral", JSON.stringify(topicValuesEnglish) === JSON.stringify(topicValuesBangla), `${topicValuesEnglish.length} values`);
+const optionValuesEnglish = collect(/<option\b[^>]*\bvalue="([^"]*)"/gi, html).map((match) => match[1]);
+const optionValuesBangla = collect(/<option\b[^>]*\bvalue="([^"]*)"/gi, bnHtml).map((match) => match[1]);
+check("form option values are language-neutral", JSON.stringify(optionValuesEnglish) === JSON.stringify(optionValuesBangla), `${optionValuesEnglish.length} options`);
+const bnAnchorProblems = [];
+for (const item of bnTags.filter((entry) => entry.tag === "a")) {
+  const href = item.attrs.get("href");
+  if (!href || href === "#" || !href.startsWith("#")) continue;
+  if (!bnIdSet.has(decodeEntities(href.slice(1)))) bnAnchorProblems.push(href);
+}
+check("Bangla in-page links resolve", bnAnchorProblems.length === 0, bnAnchorProblems.join(", ") || `${bnIdSet.size} targets available`);
+const bnAriaProblems = [];
+for (const item of bnTags) {
+  for (const attribute of ["aria-controls", "aria-labelledby", "aria-describedby"]) {
+    const value = item.attrs.get(attribute);
+    if (!value) continue;
+    for (const target of value.split(/\s+/).filter(Boolean)) {
+      if (!bnIdSet.has(target)) bnAriaProblems.push(`${attribute}=${target}`);
+    }
+  }
+}
+check("Bangla ARIA references resolve", bnAriaProblems.length === 0, bnAriaProblems.join(", ") || undefined);
+const bnHeadings = collect(/<h([1-6])\b[^>]*>/gi, bnHtml).map((match) => Number(match[1]));
+let bnHeadingSkip = null;
+for (let index = 1; index < bnHeadings.length; index += 1) {
+  if (bnHeadings[index] > bnHeadings[index - 1] + 1) bnHeadingSkip = `h${bnHeadings[index - 1]} → h${bnHeadings[index]}`;
+}
+check("Bangla heading levels do not skip", !bnHeadingSkip, bnHeadingSkip ?? `${bnHeadings.length} headings`);
+
 const anchorProblems = [];
 for (const item of tags.filter((entry) => entry.tag === "a")) {
   const href = item.attrs.get("href");
@@ -268,6 +350,7 @@ for (const item of tags) {
     const reference = item.attrs.get(attribute);
     if (!reference) continue;
     if (item.tag === "a" && attribute === "href") continue;
+    if (item.tag === "link" && /^(canonical|alternate)$/i.test(item.attrs.get("rel") ?? "")) continue;
     const resolved = localPath(reference, root);
     if (resolved) assetReferences.push({ reference, resolved });
   }
@@ -281,6 +364,26 @@ check(
   missingAssets.length === 0,
   missingAssets.join(", ") || `${assetReferences.length} references`,
 );
+const bnAssetReferences = [];
+for (const item of bnTags) {
+  for (const attribute of ["src", "href"]) {
+    const reference = item.attrs.get(attribute);
+    if (!reference) continue;
+    if (item.tag === "a" && attribute === "href") continue;
+    if (item.tag === "link" && /^(canonical|alternate)$/i.test(item.attrs.get("rel") ?? "")) continue;
+    const resolved = localPath(reference, path.join(root, "bn"));
+    if (resolved) bnAssetReferences.push({ reference, resolved });
+  }
+}
+const missingBnAssets = [];
+for (const asset of bnAssetReferences) {
+  if (!(await fileExists(asset.resolved))) missingBnAssets.push(asset.reference);
+}
+check(
+  "Bangla linked local assets exist",
+  missingBnAssets.length === 0,
+  missingBnAssets.join(", ") || `${bnAssetReferences.length} references`,
+);
 
 const fontReferences = collect(/url\(\s*["']?([^"')]+)["']?\s*\)/gi, css)
   .map((match) => match[1])
@@ -291,7 +394,7 @@ for (const reference of fontReferences) {
 }
 check("self-hosted font files exist", missingFonts.length === 0, missingFonts.join(", ") || `${fontReferences.length} files`);
 check("no CSS @import", !/@import\b/i.test(css));
-const licenseFiles = ["inter-OFL.txt", "plus-jakarta-sans-OFL.txt", "jetbrains-mono-OFL.txt"];
+const licenseFiles = ["inter-OFL.txt", "plus-jakarta-sans-OFL.txt", "jetbrains-mono-OFL.txt", "noto-sans-bengali-OFL.txt"];
 check(
   "font licenses are bundled",
   (await Promise.all(licenseFiles.map((name) => fileExists(path.join(root, "assets/fonts/licenses", name))))).every(Boolean),
@@ -301,6 +404,7 @@ check(
 const remoteReferences = [];
 for (const [name, text] of [
   ["index.html", html],
+  ["bn/index.html", bnHtml],
   ["styles.css", css],
   ["main.js", js],
   ["site.webmanifest", manifestText],
@@ -370,7 +474,54 @@ check(
   "form states that nothing is sent",
   /does not send or store your message/i.test(html) && /Nothing has been sent\./i.test(html) && />Not sent</i.test(html),
 );
+check(
+  "Bangla form states that nothing is sent",
+  /বার্তা পাঠায় না বা সংরক্ষণ করে না/.test(bnHtml) && /কিছুই পাঠানো হয়নি/.test(bnHtml) && />পাঠানো হয়নি</.test(bnHtml),
+);
+check(
+  "both forms share the same mailto fallback",
+  /<form\b[^>]*id="inquiry-form"[^>]*action="mailto:hello@teknixinfosys\.com"/i.test(bnHtml),
+);
 check("page does not call a network API", !/\b(fetch|XMLHttpRequest|axios|navigator\.sendBeacon)\s*\(/.test(js));
+
+console.log("\nBilingual content and dynamic UI");
+const bnTextCount = (bnHtml.match(/[\u0980-\u09FF]/g) ?? []).length;
+check("Bangla page carries substantial translated copy", bnTextCount >= 3000, `${bnTextCount} Bangla characters`);
+const untranslated = [
+  "Skip to main content",
+  "SaaS products and custom software",
+  "built around your operations",
+  "Start a project",
+  "Explore products",
+  "Request a demo",
+  "View product details",
+  "Prepare an email draft",
+  "Nothing has been sent",
+  "Key capabilities",
+  "Deployment & engagement",
+  "Filter products",
+  "Workflow presets",
+  "All products",
+  "Copy email address",
+  "Back to top",
+  "How we build",
+].filter((phrase) => bnHtml.includes(phrase));
+check("Bangla page has no untranslated interface copy", untranslated.length === 0, untranslated.join(", ") || undefined);
+const dynamicStrings = [
+  "নেভিগেশন মেনু খুলুন",
+  "সব ",
+  "ড্রাফট প্রস্তুত",
+  "মাল্টি-ব্র্যাঞ্চ ইনভেন্টরি",
+  "একটি ওয়েব বা সোশ্যাল অর্ডার",
+  "ইমেইল ঠিকানা কপি হয়েছে",
+];
+const missingDynamic = dynamicStrings.filter((value) => !js.includes(value));
+check("main.js carries Bangla UI, catalogue, simulator, and form strings", missingDynamic.length === 0, missingDynamic.join(", ") || `${dynamicStrings.length} samples`);
+check(
+  "main.js keys language from the document and translates numbers",
+  /root\.lang === "bn"/.test(js) && /০১২৩৪৫৬৭৮৯/.test(js),
+);
+check("Bangla typography is bundled and scoped", /@font-face\s*{[^}]*font-family:\s*"Noto Sans Bengali"/s.test(css) && /html\[lang="bn"\]/.test(css));
 
 const banned = [
   /trusted by/i,
@@ -402,6 +553,7 @@ const bannedHits = [];
 for (const pattern of banned) {
   for (const [name, text] of [
     ["index.html", html],
+    ["bn/index.html", bnHtml],
     ["main.js", js],
   ]) {
     const match = pattern.exec(text);
@@ -456,6 +608,7 @@ check("styles.css braces balance", cssBalance === 0, `balance ${cssBalance}`);
 
 const sizes = [
   ["index.html", ".html", 120_000],
+  ["bn/index.html", ".html", 120_000],
   ["assets/css/styles.css", ".css", 120_000],
   ["assets/js/main.js", ".js", 80_000],
   ["assets/fonts/inter-latin.woff2", ".woff2", 90_000],
@@ -466,12 +619,12 @@ for (const [relativePath, kind, limit] of sizes) {
 }
 const fontTotal = (
   await Promise.all(
-    ["inter-latin.woff2", "plus-jakarta-sans-latin.woff2", "jetbrains-mono-latin.woff2"].map(
+    ["inter-latin.woff2", "plus-jakarta-sans-latin.woff2", "jetbrains-mono-latin.woff2", "noto-sans-bengali-bengali.woff2"].map(
       (name) => stat(path.join(root, "assets/fonts", name)),
     ),
   )
 ).reduce((total, info) => total + info.size, 0);
-check("font payload is reasonable", fontTotal < 120_000, `${(fontTotal / 1024).toFixed(1)} KiB`);
+check("font payload is reasonable", fontTotal < 260_000, `${(fontTotal / 1024).toFixed(1)} KiB`);
 
 const readme = await readOptional("README.md");
 if (readme) pass("README is present");

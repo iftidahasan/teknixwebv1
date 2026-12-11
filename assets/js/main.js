@@ -13,6 +13,113 @@
   var mobileMenu = document.getElementById("mobile-menu");
   var header = document.querySelector(".site-header");
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var LANG = root.lang === "bn" ? "bn" : "en";
+
+  function localiseNumber(value) {
+    var digits = String(value);
+    if (LANG !== "bn") return digits;
+    return digits.replace(/[0-9]/g, function (digit) {
+      return "০১২৩৪৫৬৭৮৯".charAt(Number(digit));
+    });
+  }
+
+  var ui = LANG === "bn"
+    ? {
+        themeLight: "লাইট থিমে যান",
+        themeDark: "ডার্ক থিমে যান",
+        menuOpen: "নেভিগেশন মেনু খুলুন",
+        menuClose: "নেভিগেশন মেনু বন্ধ করুন",
+        productsAll: function (count) {
+          return "সব " + localiseNumber(count) + "টি পণ্য দেখানো হচ্ছে।";
+        },
+        productsOne: function (count, label) {
+          return "দেখানো হচ্ছে " + localiseNumber(count) + "টি পণ্য: " + label + "।";
+        },
+        workAll: function (count) {
+          return "সব " + localiseNumber(count) + "টি আইটেম দেখানো হচ্ছে।";
+        },
+        workIn: function (count, label) {
+          return label + " বিভাগে " + localiseNumber(count) + "টি আইটেম দেখানো হচ্ছে।";
+        },
+        workLabels: { products: "পণ্য", web: "ওয়েব ও কমার্স", automation: "অটোমেশন" },
+        selected: "নির্বাচিত: ",
+        emailCopied: "ইমেইল ঠিকানা কপি হয়েছে।",
+        emailCopyFailed: function (email) {
+          return "স্বয়ংক্রিয়ভাবে কপি করা যায়নি। ঠিকানাটি: " + email + "।";
+        },
+        draftFirst: "আগে একটি ড্রাফট তৈরি করুন।",
+        draftCopied: "ড্রাফট কপি হয়েছে। এখনো কিছু পাঠানো হয়নি।",
+        draftCopyFailed: "স্বয়ংক্রিয়ভাবে কপি করা যায়নি। প্রিভিউ খুলে লেখাটি কপি করুন।",
+        errorName: "আপনার নাম লিখুন (কমপক্ষে ২ অক্ষর)।",
+        errorEmail: "সঠিক ইমেইল ঠিকানা লিখুন, যেমন name@company.com।",
+        errorCompany: "প্রতিষ্ঠানের নাম ১২০ অক্ষরের কম রাখুন।",
+        errorTopic: "বার্তাটি সঠিক জায়গায় পাঠাতে একটি বিষয় বাছুন।",
+        errorMessageShort: "ওয়ার্কফ্লো বা প্রজেক্ট সম্পর্কে কমপক্ষে ২০ অক্ষর লিখুন।",
+        errorMessageLong: "বার্তাটি ২,০০০ অক্ষরের কম রাখুন।",
+        errorFix: function (count) {
+          return "চিহ্নিত " + localiseNumber(count) + "টি ঘর ঠিক করুন।";
+        },
+        draftStatus: "ড্রাফট প্রস্তুত — কিছুই পাঠানো হয়নি। আপনার ইমেইল অ্যাপে এটি খুলুন বা নিচের লেখাটি কপি করুন।",
+        draftSubject: "ওয়েবসাইট ইনকোয়ারি",
+        draftTo: "প্রাপক:",
+        draftSubjectLabel: "বিষয়:",
+        draftName: "নাম:",
+        draftEmail: "ইমেইল:",
+        draftCompany: "প্রতিষ্ঠান:",
+        draftTopic: "বিষয়:",
+        draftNotProvided: "দেওয়া হয়নি",
+        draftContext: "প্রজেক্টের প্রসঙ্গ:",
+        draftPrepared: "TekNix InfoSys Ltd. ওয়েবসাইটের ইনকোয়ারি ফর্ম থেকে প্রস্তুত।",
+        draftOnlySent: "এই ড্রাফট আপনার ইমেইল অ্যাপে Send চাপলেই পাঠানো হবে।"
+      }
+    : {
+        themeLight: "Switch to light theme",
+        themeDark: "Switch to dark theme",
+        menuOpen: "Open navigation menu",
+        menuClose: "Close navigation menu",
+        productsAll: function (count) {
+          return "Showing all " + count + " products.";
+        },
+        productsOne: function (count, label) {
+          return "Showing " + count + " product: " + label + ".";
+        },
+        workAll: function (count) {
+          return "Showing all " + count + " items.";
+        },
+        workIn: function (count, label) {
+          return "Showing " + count + " item" + (count === 1 ? "" : "s") + " in " + label + ".";
+        },
+        workLabels: { products: "Products", web: "Web & commerce", automation: "Automation" },
+        selected: "Selected: ",
+        emailCopied: "Email address copied.",
+        emailCopyFailed: function (email) {
+          return "Could not copy automatically. The address is " + email + ".";
+        },
+        draftFirst: "Prepare a draft first.",
+        draftCopied: "Draft copied. Nothing has been sent yet.",
+        draftCopyFailed: "Could not copy automatically. Open the preview and copy the text.",
+        errorName: "Enter your name (at least 2 characters).",
+        errorEmail: "Enter a valid email address, such as name@company.com.",
+        errorCompany: "Keep the company name under 120 characters.",
+        errorTopic: "Choose a topic so we can route your message.",
+        errorMessageShort: "Share at least 20 characters about the workflow or project.",
+        errorMessageLong: "Keep the message under 2,000 characters.",
+        errorFix: function (count) {
+          return "Please fix the highlighted " + (count === 1 ? "field" : "fields") + ".";
+        },
+        draftStatus: "Draft ready — nothing has been sent. Open it in your email app or copy the text below.",
+        draftSubject: "Website inquiry",
+        draftTo: "To:",
+        draftSubjectLabel: "Subject:",
+        draftName: "Name:",
+        draftEmail: "Email:",
+        draftCompany: "Company:",
+        draftTopic: "Topic:",
+        draftNotProvided: "Not provided",
+        draftContext: "Project context:",
+        draftPrepared: "Prepared from the TekNix InfoSys Ltd. website inquiry form.",
+        draftOnlySent: "This draft is only sent when you press Send in your email app."
+      };
 
   function setTheme(theme, persist) {
     var next = theme === "dark" ? "dark" : "light";
@@ -33,8 +140,8 @@
     if (themeToggle) {
       var isDark = next === "dark";
       themeToggle.setAttribute("aria-pressed", String(isDark));
-      themeToggle.setAttribute("aria-label", isDark ? "Switch to light theme" : "Switch to dark theme");
-      themeToggle.setAttribute("title", isDark ? "Switch to light theme" : "Switch to dark theme");
+      themeToggle.setAttribute("aria-label", isDark ? ui.themeLight : ui.themeDark);
+      themeToggle.setAttribute("title", isDark ? ui.themeLight : ui.themeDark);
     }
   }
 
@@ -42,8 +149,8 @@
     if (themeToggle) {
       var isDark = root.dataset.theme === "dark";
       themeToggle.setAttribute("aria-pressed", String(isDark));
-      themeToggle.setAttribute("aria-label", isDark ? "Switch to light theme" : "Switch to dark theme");
-      themeToggle.setAttribute("title", isDark ? "Switch to light theme" : "Switch to dark theme");
+      themeToggle.setAttribute("aria-label", isDark ? ui.themeLight : ui.themeDark);
+      themeToggle.setAttribute("title", isDark ? ui.themeLight : ui.themeDark);
     }
     if (themeMeta) {
       themeMeta.setAttribute("content", root.dataset.theme === "dark" ? "#070b13" : "#f6f7fb");
@@ -58,13 +165,25 @@
     });
   }
 
+  /* Persist an explicit language choice before the link navigates. The
+     destination works without JavaScript; this only avoids re-detection. */
+  document.addEventListener("click", function (event) {
+    var link = event.target.closest("[data-lang-switch]");
+    if (!link) return;
+    try {
+      localStorage.setItem("teknix-lang", link.getAttribute("data-lang-switch") || "");
+    } catch (error) {
+      /* Storage can be unavailable; the target page is still reachable. */
+    }
+  });
+
   /* Accessible mobile navigation disclosure */
 
   function openMenu() {
     if (!mobileMenu || !menuToggle) return;
     mobileMenu.hidden = false;
     menuToggle.setAttribute("aria-expanded", "true");
-    menuToggle.setAttribute("aria-label", "Close navigation menu");
+    menuToggle.setAttribute("aria-label", ui.menuClose);
   }
 
   function closeMenu(restoreFocus) {
@@ -72,7 +191,7 @@
     var wasOpen = !mobileMenu.hidden;
     mobileMenu.hidden = true;
     menuToggle.setAttribute("aria-expanded", "false");
-    menuToggle.setAttribute("aria-label", "Open navigation menu");
+    menuToggle.setAttribute("aria-label", ui.menuOpen);
     if (wasOpen && restoreFocus) {
       menuToggle.focus();
     }
@@ -174,64 +293,127 @@
   /* Product catalogue and accessible detail dialog */
 
   var productCatalog = {
-    texrp: {
-      badge: "Enterprise operations SaaS",
-      title: "TexRP",
-      subtitle: "Multi-branch inventory, POS billing, purchasing, and financial visibility.",
-      description:
-        "TexRP brings day-to-day retail and business operations into one system: stock across warehouses, point-of-sale billing, supplier ledgers, staff permissions, and reporting that stays close to the underlying transactions.",
-      features: [
-        "Multi-branch and warehouse stock control",
-        "POS billing, invoicing, and tax summaries",
-        "Supplier purchase orders and due ledgers",
-        "Role-based permissions and audit trail",
-        "Profit, expense, and operational reporting",
-        "Integration options for online storefronts"
-      ],
-      licensing:
-        "Available through Starter, Business, and Enterprise engagement options. Final scope, deployment model, and commercial details are confirmed after discovery.",
-      ctaTopic: "TexRP demo",
-      ctaLabel: "Request a TexRP demo"
+    en: {
+      texrp: {
+        badge: "Enterprise operations SaaS",
+        title: "TexRP",
+        subtitle: "Multi-branch inventory, POS billing, purchasing, and financial visibility.",
+        description:
+          "TexRP brings day-to-day retail and business operations into one system: stock across warehouses, point-of-sale billing, supplier ledgers, staff permissions, and reporting that stays close to the underlying transactions.",
+        features: [
+          "Multi-branch and warehouse stock control",
+          "POS billing, invoicing, and tax summaries",
+          "Supplier purchase orders and due ledgers",
+          "Role-based permissions and audit trail",
+          "Profit, expense, and operational reporting",
+          "Integration options for online storefronts"
+        ],
+        licensing:
+          "Available through Starter, Business, and Enterprise engagement options. Final scope, deployment model, and commercial details are confirmed after discovery.",
+        ctaTopic: "TexRP demo",
+        ctaLabel: "Request a TexRP demo"
+      },
+      rentex: {
+        badge: "Rental and asset SaaS",
+        title: "RenTEX",
+        subtitle: "Booking lifecycles, asset availability, and recurring billing in one place.",
+        description:
+          "RenTEX is built for rental, fleet, and property operations that need to see availability clearly and keep agreements, deposits, maintenance, and invoices connected to the same asset record.",
+        features: [
+          "Real-time availability and booking calendar",
+          "Digital agreements and deposit tracking",
+          "Recurring billing and overdue reminders",
+          "Check-out and check-in inspection records",
+          "Maintenance schedules and service logs",
+          "Per-asset utilisation and revenue reporting"
+        ],
+        licensing:
+          "Available through Starter, Business, and Enterprise engagement options. Plan fit depends on fleet or asset count, locations, and required integrations.",
+        ctaTopic: "RenTEX demo",
+        ctaLabel: "Request a RenTEX demo"
+      },
+      storeconnect: {
+        badge: "Storefront solution",
+        title: "StoreConnect",
+        subtitle: "A mobile-first storefront and catalog layer for retail teams.",
+        description:
+          "StoreConnect gives small retail teams a credible place to sell online without separating the catalog, orders, and stock into disconnected spreadsheets. It can stand alone or connect to TexRP where inventory sync is needed.",
+        features: [
+          "Mobile-first storefront and short checkout flow",
+          "Catalog feed sync for web and social channels",
+          "Order and fulfilment dashboard",
+          "Customer and discount code management",
+          "Optional two-way inventory connection to TexRP",
+          "Custom domain and deployment setup"
+        ],
+        licensing:
+          "Available as a one-time storefront setup or a managed engagement. Final scope, integrations, and commercial details are confirmed after discovery.",
+        ctaTopic: "StoreConnect demo",
+        ctaLabel: "Discuss a storefront"
+      }
     },
-    rentex: {
-      badge: "Rental and asset SaaS",
-      title: "RenTEX",
-      subtitle: "Booking lifecycles, asset availability, and recurring billing in one place.",
-      description:
-        "RenTEX is built for rental, fleet, and property operations that need to see availability clearly and keep agreements, deposits, maintenance, and invoices connected to the same asset record.",
-      features: [
-        "Real-time availability and booking calendar",
-        "Digital agreements and deposit tracking",
-        "Recurring billing and overdue reminders",
-        "Check-out and check-in inspection records",
-        "Maintenance schedules and service logs",
-        "Per-asset utilisation and revenue reporting"
-      ],
-      licensing:
-        "Available through Starter, Business, and Enterprise engagement options. Plan fit depends on fleet or asset count, locations, and required integrations.",
-      ctaTopic: "RenTEX demo",
-      ctaLabel: "Request a RenTEX demo"
-    },
-    storeconnect: {
-      badge: "Storefront solution",
-      title: "StoreConnect",
-      subtitle: "A mobile-first storefront and catalog layer for retail teams.",
-      description:
-        "StoreConnect gives small retail teams a credible place to sell online without separating the catalog, orders, and stock into disconnected spreadsheets. It can stand alone or connect to TexRP where inventory sync is needed.",
-      features: [
-        "Mobile-first storefront and short checkout flow",
-        "Catalog feed sync for web and social channels",
-        "Order and fulfilment dashboard",
-        "Customer and discount code management",
-        "Optional two-way inventory connection to TexRP",
-        "Custom domain and deployment setup"
-      ],
-      licensing:
-        "Available as a one-time storefront setup or a managed engagement. Final scope, integrations, and commercial details are confirmed after discovery.",
-      ctaTopic: "StoreConnect demo",
-      ctaLabel: "Discuss a storefront"
+    bn: {
+      texrp: {
+        badge: "এন্টারপ্রাইজ অপারেশনস SaaS",
+        title: "TexRP",
+        subtitle: "মাল্টি-ব্র্যাঞ্চ ইনভেন্টরি, POS বিলিং, ক্রয় ও আর্থিক দৃশ্যমানতা।",
+        description:
+          "TexRP দৈনন্দিন রিটেইল ও বিজনেস অপারেশনকে এক সিস্টেমে আনে: ওয়্যারহাউসজুড়ে স্টক, পয়েন্ট-অফ-সেল বিলিং, সাপ্লায়ার লেজার, কর্মীদের অনুমতি এবং লেনদেনের সঙ্গে সম্পর্কিত রিপোর্টিং।",
+        features: [
+          "মাল্টি-ব্র্যাঞ্চ ও ওয়্যারহাউস স্টক নিয়ন্ত্রণ",
+          "POS বিলিং, ইনভয়েসিং ও ট্যাক্স সারসংক্ষেপ",
+          "সাপ্লায়ার পারচেজ অর্ডার ও বকেয়া লেজার",
+          "রোল-ভিত্তিক অনুমতি ও অডিট ট্রেইল",
+          "লাভ, খরচ ও অপারেশনাল রিপোর্টিং",
+          "অনলাইন স্টোরফ্রন্টের জন্য ইন্টিগ্রেশন অপশন"
+        ],
+        licensing:
+          "স্টার্টার, বিজনেস ও এন্টারপ্রাইজ এনগেজমেন্ট অপশনে পাওয়া যায়। চূড়ান্ত স্কোপ, ডিপ্লয়মেন্ট মডেল ও বাণিজ্যিক বিষয় ডিসকভারির পরে নিশ্চিত করা হয়।",
+        ctaTopic: "TexRP demo",
+        ctaLabel: "TexRP ডেমো চান"
+      },
+      rentex: {
+        badge: "রেন্টাল ও অ্যাসেট SaaS",
+        title: "RenTEX",
+        subtitle: "বুকিং লাইফসাইকেল, অ্যাসেট অ্যাভেইলেবিলিটি ও রিকারিং বিলিং এক জায়গায়।",
+        description:
+          "RenTEX রেন্টাল, ফ্লিট ও প্রপার্টি অপারেশনের জন্য তৈরি, যেখানে অ্যাভেইলেবিলিটি স্পষ্ট দেখা যায় এবং চুক্তি, ডিপোজিট, মেইনটেন্যান্স ও ইনভয়েস একই অ্যাসেট রেকর্ডের সঙ্গে যুক্ত থাকে।",
+        features: [
+          "রিয়েল-টাইম অ্যাভেইলেবিলিটি ও বুকিং ক্যালেন্ডার",
+          "ডিজিটাল চুক্তি ও ডিপোজিট ট্র্যাকিং",
+          "রিকারিং বিলিং ও ওভারডিউ রিমাইন্ডার",
+          "চেক-আউট ও চেক-ইন ইন্সপেকশন রেকর্ড",
+          "মেইনটেন্যান্স শিডিউল ও সার্ভিস লগ",
+          "প্রতি অ্যাসেটের ব্যবহার ও আয়ের রিপোর্ট"
+        ],
+        licensing:
+          "স্টার্টার, বিজনেস ও এন্টারপ্রাইজ এনগেজমেন্ট অপশনে পাওয়া যায়। প্ল্যানের উপযুক্ততা ফ্লিট বা অ্যাসেট সংখ্যা, লোকেশন ও প্রয়োজনীয় ইন্টিগ্রেশনের ওপর নির্ভর করে।",
+        ctaTopic: "RenTEX demo",
+        ctaLabel: "RenTEX ডেমো চান"
+      },
+      storeconnect: {
+        badge: "স্টোরফ্রন্ট সমাধান",
+        title: "StoreConnect",
+        subtitle: "রিটেইল টিমের জন্য মোবাইল-ফার্স্ট স্টোরফ্রন্ট ও ক্যাটালগ লেয়ার।",
+        description:
+          "StoreConnect ছোট রিটেইল টিমকে ক্যাটালগ, অর্ডার ও স্টক বিচ্ছিন্ন স্প্রেডশিটে না রেখে অনলাইনে বিক্রির বিশ্বাসযোগ্য জায়গা দেয়। এটি একা চলতে পারে, অথবা ইনভেন্টরি সিঙ্ক প্রয়োজন হলে TexRP-এর সঙ্গে যুক্ত হতে পারে।",
+        features: [
+          "মোবাইল-ফার্স্ট স্টোরফ্রন্ট ও সংক্ষিপ্ত চেকআউট ফ্লো",
+          "ওয়েব ও সোশ্যাল চ্যানেলের জন্য ক্যাটালগ ফিড সিঙ্ক",
+          "অর্ডার ও ফুলফিলমেন্ট ড্যাশবোর্ড",
+          "কাস্টমার ও ডিসকাউন্ট কোড ম্যানেজমেন্ট",
+          "TexRP-এর সঙ্গে ঐচ্ছিক দুইমুখী ইনভেন্টরি সংযোগ",
+          "কাস্টম ডোমেইন ও ডিপ্লয়মেন্ট সেটআপ"
+        ],
+        licensing:
+          "একবারের স্টোরফ্রন্ট সেটআপ বা ম্যানেজড এনগেজমেন্ট হিসেবে পাওয়া যায়। চূড়ান্ত স্কোপ, ইন্টিগ্রেশন ও বাণিজ্যিক বিষয় ডিসকভারির পরে নিশ্চিত করা হয়।",
+        ctaTopic: "StoreConnect demo",
+        ctaLabel: "স্টোরফ্রন্ট নিয়ে আলোচনা"
+      }
     }
   };
+
+  var activeProductCatalog = productCatalog[LANG] || productCatalog.en;
 
   var modal = document.getElementById("product-modal");
   var page = document.getElementById("page");
@@ -269,7 +451,7 @@
   }
 
   function openProductModal(key, trigger) {
-    var data = productCatalog[key];
+    var data = activeProductCatalog[key];
     if (!modal || !data) return false;
 
     currentProduct = data;
@@ -394,10 +576,10 @@
 
     if (productFilterStatus) {
       if (key === "all") {
-        productFilterStatus.textContent = "Showing all " + visibleCount + " products.";
+        productFilterStatus.textContent = ui.productsAll(visibleCount);
       } else {
         var label = key === "storeconnect" ? "StoreConnect" : key === "texrp" ? "TexRP" : "RenTEX";
-        productFilterStatus.textContent = "Showing " + visibleCount + " product: " + label + ".";
+        productFilterStatus.textContent = ui.productsOne(visibleCount, label);
       }
     }
   }
@@ -411,38 +593,68 @@
   /* Automation simulator (illustrative, clearly labelled) */
 
   var automationFlows = {
-    commerce: {
-      summary: "A web or social order becomes a reserved stock item, an invoice, and a courier handoff.",
-      nodes: [
-        { step: "01 · Trigger", title: "New order captured", meta: "Web or social", tone: "brand" },
-        { step: "02 · Sync", title: "Stock reserved & invoice created", meta: "ERP ledger", tone: "cyan" },
-        { step: "03 · Dispatch", title: "Courier consignment created", meta: "Status + receipt", tone: "emerald" }
-      ]
+    en: {
+      commerce: {
+        summary: "A web or social order becomes a reserved stock item, an invoice, and a courier handoff.",
+        nodes: [
+          { step: "01 · Trigger", title: "New order captured", meta: "Web or social", tone: "brand" },
+          { step: "02 · Sync", title: "Stock reserved & invoice created", meta: "ERP ledger", tone: "cyan" },
+          { step: "03 · Dispatch", title: "Courier consignment created", meta: "Status + receipt", tone: "emerald" }
+        ]
+      },
+      rental: {
+        summary: "A confirmed booking locks the asset, records the agreement and deposit, then schedules billing and return reminders.",
+        nodes: [
+          { step: "01 · Trigger", title: "Booking confirmed", meta: "Asset locked", tone: "cyan" },
+          { step: "02 · Document", title: "Agreement & deposit recorded", meta: "PDF + ledger", tone: "brand" },
+          { step: "03 · Billing", title: "Invoice & return reminder scheduled", meta: "Scheduled", tone: "emerald" }
+        ]
+      },
+      ops: {
+        summary: "An inbound brief is captured, classified, and routed to the right owner with the next action already attached.",
+        nodes: [
+          { step: "01 · Intake", title: "Brief captured", meta: "Form or email", tone: "brand" },
+          { step: "02 · Triage", title: "Request classified & summarised", meta: "Assisted", tone: "cyan" },
+          { step: "03 · Route", title: "Owner notified, next step created", meta: "CRM / task", tone: "emerald" }
+        ]
+      }
     },
-    rental: {
-      summary: "A confirmed booking locks the asset, records the agreement and deposit, then schedules billing and return reminders.",
-      nodes: [
-        { step: "01 · Trigger", title: "Booking confirmed", meta: "Asset locked", tone: "cyan" },
-        { step: "02 · Document", title: "Agreement & deposit recorded", meta: "PDF + ledger", tone: "brand" },
-        { step: "03 · Billing", title: "Invoice & return reminder scheduled", meta: "Scheduled", tone: "emerald" }
-      ]
-    },
-    ops: {
-      summary: "An inbound brief is captured, classified, and routed to the right owner with the next action already attached.",
-      nodes: [
-        { step: "01 · Intake", title: "Brief captured", meta: "Form or email", tone: "brand" },
-        { step: "02 · Triage", title: "Request classified & summarised", meta: "Assisted", tone: "cyan" },
-        { step: "03 · Route", title: "Owner notified, next step created", meta: "CRM / task", tone: "emerald" }
-      ]
+    bn: {
+      commerce: {
+        summary: "একটি ওয়েব বা সোশ্যাল অর্ডার সংরক্ষিত স্টক আইটেম, ইনভয়েস ও কুরিয়ার হ্যান্ডঅফে পরিণত হয়।",
+        nodes: [
+          { step: "০১ · ট্রিগার", title: "নতুন অর্ডার গ্রহণ", meta: "ওয়েব বা সোশ্যাল", tone: "brand" },
+          { step: "০২ · সিঙ্ক", title: "স্টক সংরক্ষিত ও ইনভয়েস তৈরি", meta: "ERP লেজার", tone: "cyan" },
+          { step: "০৩ · ডিসপ্যাচ", title: "কুরিয়ার কনসাইনমেন্ট তৈরি", meta: "স্ট্যাটাস + রিসিপ্ট", tone: "emerald" }
+        ]
+      },
+      rental: {
+        summary: "নিশ্চিত বুকিং অ্যাসেট লক করে, চুক্তি ও ডিপোজিট রেকর্ড করে, তারপর বিলিং ও ফেরতের রিমাইন্ডার নির্ধারণ করে।",
+        nodes: [
+          { step: "০১ · ট্রিগার", title: "বুকিং নিশ্চিত", meta: "অ্যাসেট লকড", tone: "cyan" },
+          { step: "০২ · ডকুমেন্ট", title: "চুক্তি ও ডিপোজিট রেকর্ড", meta: "PDF + লেজার", tone: "brand" },
+          { step: "০৩ · বিলিং", title: "ইনভয়েস ও ফেরতের রিমাইন্ডার নির্ধারিত", meta: "নির্ধারিত", tone: "emerald" }
+        ]
+      },
+      ops: {
+        summary: "একটি ইনবাউন্ড ব্রিফ সংগ্রহ, শ্রেণিবিন্যাস ও সঠিক দায়িত্বশীলের কাছে রুট করা হয়—পরবর্তী পদক্ষেপসহ।",
+        nodes: [
+          { step: "০১ · ইনটেক", title: "ব্রিফ গ্রহণ", meta: "ফর্ম বা ইমেইল", tone: "brand" },
+          { step: "০২ · ট্রায়াজ", title: "অনুরোধ শ্রেণিবিন্যাস ও সারসংক্ষেপ", meta: "সহায়তাসহ", tone: "cyan" },
+          { step: "০৩ · রুট", title: "দায়িত্বশীলকে জানানো, পরবর্তী পদক্ষেপ তৈরি", meta: "CRM / টাস্ক", tone: "emerald" }
+        ]
+      }
     }
   };
+
+  var activeAutomationFlows = automationFlows[LANG] || automationFlows.en;
 
   var automationButtons = Array.prototype.slice.call(document.querySelectorAll("[data-automation-flow]"));
   var automationFlow = document.getElementById("automation-flow");
   var automationSummary = document.getElementById("automation-summary");
 
   function renderAutomationFlow(key) {
-    var flow = automationFlows[key];
+    var flow = activeAutomationFlows[key];
     if (!flow || !automationFlow) return;
 
     automationFlow.textContent = "";
@@ -476,7 +688,7 @@
   }
 
   function setAutomationFlow(key) {
-    if (!automationFlows[key]) return;
+    if (!activeAutomationFlows[key]) return;
 
     automationButtons.forEach(function (button) {
       button.setAttribute("aria-pressed", String(button.getAttribute("data-automation-flow") === key));
@@ -516,12 +728,10 @@
     });
 
     if (workFilterStatus) {
-      var workLabels = { products: "Products", web: "Web & commerce", automation: "Automation" };
       workFilterStatus.textContent =
         key === "all"
-          ? "Showing all " + visibleCount + " items."
-          : "Showing " + visibleCount + " item" + (visibleCount === 1 ? "" : "s") +
-            " in " + (workLabels[key] || key) + ".";
+          ? ui.workAll(visibleCount)
+          : ui.workIn(visibleCount, ui.workLabels[key] || key);
     }
   }
 
@@ -588,7 +798,7 @@
       return;
     }
 
-    badge.textContent = "Selected: " + selected.textContent.trim();
+    badge.textContent = ui.selected + selected.textContent.trim();
     badge.hidden = false;
   }
 
@@ -705,10 +915,10 @@
 
     copyText(CONTACT_EMAIL)
       .then(function () {
-        showToast("Email address copied.");
+        showToast(ui.emailCopied);
       })
       .catch(function () {
-        showToast("Could not copy automatically. The address is " + CONTACT_EMAIL + ".");
+        showToast(ui.emailCopyFailed(CONTACT_EMAIL));
       });
   });
 
@@ -807,33 +1017,35 @@
     var emailValue = inqEmail ? inqEmail.value.trim() : "";
     var companyValue = inqCompany ? inqCompany.value.trim() : "";
     var topicValue = inqTopic ? inqTopic.value : "";
+    var selectedOption = inqTopic && inqTopic.selectedIndex >= 0 ? inqTopic.options[inqTopic.selectedIndex] : null;
+    var topicLabel = selectedOption ? selectedOption.textContent.trim() : topicValue;
     var messageValue = inqMessage ? inqMessage.value.trim() : "";
 
     if (nameValue.length < 2) {
-      setFieldError(inqName, "Enter your name (at least 2 characters).");
+      setFieldError(inqName, ui.errorName);
       invalid.push(inqName);
     }
 
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailValue) || emailValue.length > 254) {
-      setFieldError(inqEmail, "Enter a valid email address, such as name@company.com.");
+      setFieldError(inqEmail, ui.errorEmail);
       invalid.push(inqEmail);
     }
 
     if (companyValue.length > 120) {
-      setFieldError(inqCompany, "Keep the company name under 120 characters.");
+      setFieldError(inqCompany, ui.errorCompany);
       invalid.push(inqCompany);
     }
 
     if (!topicValue) {
-      setFieldError(inqTopic, "Choose a topic so we can route your message.");
+      setFieldError(inqTopic, ui.errorTopic);
       invalid.push(inqTopic);
     }
 
     if (messageValue.length < 20) {
-      setFieldError(inqMessage, "Share at least 20 characters about the workflow or project.");
+      setFieldError(inqMessage, ui.errorMessageShort);
       invalid.push(inqMessage);
     } else if (messageValue.length > 2000) {
-      setFieldError(inqMessage, "Keep the message under 2,000 characters.");
+      setFieldError(inqMessage, ui.errorMessageLong);
       invalid.push(inqMessage);
     }
 
@@ -844,6 +1056,7 @@
         email: emailValue,
         company: companyValue,
         topic: topicValue,
+        topicLabel: topicLabel,
         message: messageValue
       }
     };
@@ -858,27 +1071,24 @@
       var result = validateInquiry();
 
       if (result.invalid.length) {
-        setFormStatus(
-          "Please fix the highlighted " + (result.invalid.length === 1 ? "field" : "fields") + ".",
-          "error"
-        );
+        setFormStatus(ui.errorFix(result.invalid.length), "error");
         result.invalid[0].focus();
         return;
       }
 
       var values = result.values;
-      var subject = "Website inquiry — " + values.topic + " — " + values.name;
+      var subject = ui.draftSubject + " — " + values.topicLabel + " — " + values.name;
       var bodyLines = [
-        "Name: " + values.name,
-        "Email: " + values.email,
-        "Company: " + (values.company || "Not provided"),
-        "Topic: " + values.topic,
+        ui.draftName + " " + values.name,
+        ui.draftEmail + " " + values.email,
+        ui.draftCompany + " " + (values.company || ui.draftNotProvided),
+        ui.draftTopic + " " + values.topicLabel,
         "",
-        "Project context:",
+        ui.draftContext,
         values.message,
         "",
-        "Prepared from the TekNix InfoSys Ltd. website inquiry form.",
-        "This draft is only sent when you press Send in your email app."
+        ui.draftPrepared,
+        ui.draftOnlySent
       ];
       var body = bodyLines.join("\r\n");
       var mailto =
@@ -890,17 +1100,14 @@
         encodeURIComponent(body);
 
       currentDraftText =
-        "To: " + CONTACT_EMAIL + "\nSubject: " + subject + "\n\n" + body;
+        ui.draftTo + " " + CONTACT_EMAIL + "\n" + ui.draftSubjectLabel + " " + subject + "\n\n" + body;
       draftReady = true;
 
       if (draftOpen) draftOpen.href = mailto;
       if (draftPreview) draftPreview.textContent = currentDraftText;
       if (draftPanel) draftPanel.hidden = false;
 
-      setFormStatus(
-        "Draft ready — nothing has been sent. Open it in your email app or copy the text below.",
-        "info"
-      );
+      setFormStatus(ui.draftStatus, "info");
 
       if (formStatus) formStatus.focus();
 
@@ -916,16 +1123,16 @@
   if (draftCopy) {
     draftCopy.addEventListener("click", function () {
       if (!draftReady || !currentDraftText) {
-        showToast("Prepare a draft first.");
+        showToast(ui.draftFirst);
         return;
       }
 
       copyText(currentDraftText)
         .then(function () {
-          showToast("Draft copied. Nothing has been sent yet.");
+          showToast(ui.draftCopied);
         })
         .catch(function () {
-          showToast("Could not copy automatically. Open the preview and copy the text.");
+          showToast(ui.draftCopyFailed);
         });
     });
   }
